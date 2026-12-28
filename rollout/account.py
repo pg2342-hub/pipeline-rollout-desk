@@ -1,7 +1,8 @@
 """Read what is on the Harness account right now: python -m rollout.account
 
 Live means the last run on Harness passed. Used means at least one passing run
-was started by something other than this rollout, such as a schedule or a person.
+was started by a push or a schedule. Runs started by hand or by this rollout both
+arrive as MANUAL and do not count.
 """
 
 import json
@@ -10,8 +11,7 @@ import pathlib
 from rollout.harness import Harness
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# Runs started through the API by rollout.move carry this trigger type.
-ROLLOUT_TRIGGER = "MANUAL"
+NOT_USE = "MANUAL"
 
 
 def executions(harness):
@@ -52,7 +52,7 @@ def summarise(runs):
         row["failed"] += run["status"] == "Failed"
         row["live"] = run["status"] == "Success"
         row["last_run"] = run["run"]
-        row["used"] |= run["status"] == "Success" and run["trigger"] != ROLLOUT_TRIGGER
+        row["used"] |= run["status"] == "Success" and run["trigger"] != NOT_USE
     return dict(sorted(projects.items()))
 
 

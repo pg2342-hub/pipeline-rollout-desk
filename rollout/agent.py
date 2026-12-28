@@ -41,8 +41,7 @@ and save it. A checker compares it with the original workflow and tells you what
 missing. Projects marked held use secrets and stay out.
 2. Write the update the customer reads. Check the live account before you write, and \
 open any failed run you mention so that you name its actual cause. Live means the \
-last run on Harness passed. Used means a passing run was started by something other \
-than this rollout. Say plainly when projects are live and unused.
+last run on Harness passed. Used means a passing run was started by a push or a schedule. Say plainly when projects are live and unused.
 
 Facts about this account that the documents do not make obvious: the GitHub Action \
 step runs actions built for node16 and older until Harness Support turns on the \
@@ -52,7 +51,8 @@ working version, which means that step is left out and named in your reason. Mat
 values are written <+matrix.name>, with the axes under the stage's strategy. The \
 rollout adds the step that clones the repository, so do not add one. For a condition \
 on whether a file exists, test for the file at the start of the command and exit 0 \
-when it is missing.
+when it is missing. Keep one stage per job in the same order, every command on its \
+own line exactly as written, and every variable, service and matrix value.
 
 Write for a busy person: short plain sentences, no dashes, no praise."""
 
@@ -178,7 +178,7 @@ def own_tools(desk):
 
     @beta_async_tool
     async def save_repaired_pipeline(project: str, pipeline_yaml: str) -> str:
-        """Save a repaired Harness pipeline. Refused if it lost anything the workflow does.
+        """Save a repaired Harness pipeline. Refused if a command, rule or variable differs.
 
         Args:
             project: Project name.

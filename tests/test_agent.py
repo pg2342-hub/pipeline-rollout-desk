@@ -6,57 +6,121 @@ from rollout.repair import problems
 WORKFLOW = """
 jobs:
   test:
+    strategy:
+      matrix:
+        py-version: ["3.10", "3.12"]
+    services:
+      db: {image: "postgres:16"}
+    env: {MODE: fast}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.py-version }}"}
       - run: pytest -q
       - name: Gate
         if: hashFiles('runs/final.jsonl') != ''
         working-directory: app
-        run: python gate.py --k ${{ matrix.k }}
+        run: python gate.py --k ${{ matrix.py-version }}
       - name: Undo
         if: failure()
         run: ./undo.sh
 """
 
-
-def pipeline(gate, undo_when="{stageStatus: Failure}"):
-    return f"""
+PIPELINE = """
 pipeline:
   stages:
     - stage:
+        identifier: test
+        strategy: {matrix: {pyversion: ["3.10", "3.12"]}}
         spec:
           execution:
             steps:
-              - step: {{identifier: a, type: Run, spec: {{command: pytest -q}}}}
-              - step: {{identifier: b, type: Run, spec: {{command: "{gate}"}}}}
+              - step: {identifier: db, type: Background, spec: {image: "postgres:16"}}
+              - step:
+                  identifier: py
+                  type: Action
+                  spec:
+                    uses: actions/setup-python@v4
+                    with: {python-version: <+matrix.pyversion>}
+              - step:
+                  identifier: a
+                  type: Run
+                  spec:
+                    envVariables: {MODE: fast}
+                    command: pytest -q
+              - step:
+                  identifier: b
+                  type: Run
+                  spec:
+                    envVariables: {MODE: fast}
+                    command: |
+                      if [ ! -f runs/final.jsonl ]; then echo "missing"; exit 0; fi
+                      cd app
+                      python gate.py --k <+matrix.pyversion>
               - step:
                   identifier: c
                   type: Run
-                  when: {undo_when}
-                  spec: {{command: ./undo.sh}}
+                  when: {stageStatus: Failure}
+                  spec:
+                    envVariables: {MODE: fast}
+                    command: ./undo.sh
 """
 
 
-GOOD = "[ -f runs/final.jsonl ] || exit 0; cd app; python gate.py --k <+matrix.k>"
-
-
 def test_a_faithful_repair_is_accepted():
-    assert problems(WORKFLOW, pipeline(GOOD)) == []
+    assert problems(WORKFLOW, PIPELINE) == []
 
 
 @pytest.mark.parametrize(
-    ("text", "expected"),
+    ("old", "new", "expected"),
     [
-        (pipeline("cd app; python gate.py --k 3"), "must check that runs/final.jsonl"),
-        (pipeline(GOOD.replace("cd app; ", "")), "folder app missing"),
-        (pipeline("echo ok"), "command missing: Gate"),
-        (pipeline(GOOD, "{stageStatus: Success}"), "must run only on failure"),
-        (pipeline(GOOD.replace("<+matrix.k>", "${{ matrix.k }}")), "GitHub expression"),
-        ("not: [a", "not a readable pipeline"),
+        ("command: pytest -q", "command: pytest -q || true", "command missing"),
+        ("command: pytest -q", "command: echo pytest -q", "command missing"),
+        ("command: pytest -q", 'command: "# pytest -q"', "command missing"),
+        ("command: pytest -q", 'command: "exit 0\\npytest -q"', "not allowed: exit 0"),
+        (
+            "                  identifier: a\n",
+            "                  identifier: a\n                  when: {stageStatus: Failure}\n",
+            "stage status is Success, not Failure",
+        ),
+        ("[ ! -f runs", "[ -f runs", "must run only when hashFiles"),
+        (
+            'if [ ! -f runs/final.jsonl ]; then echo "missing"; exit 0; fi',
+            "set -e",
+            "must run only when",
+        ),
+        ("cd app", "cd other", "must run in folder app"),
+        (
+            "stageStatus: Failure",
+            "stageStatus: All",
+            "stage status is Failure, not All",
+        ),
+        (
+            "<+matrix.pyversion>\n              - step:\n                  identifier: c",
+            "3\n              - step:\n                  identifier: c",
+            "command missing",
+        ),
+        ('["3.10", "3.12"]', '["3.12"]', "matrix py-version must be"),
+        ('image: "postgres:16"', "image: redis", "service postgres:16 missing"),
+        ("setup-python@v4", "setup-node@v3", "setup-python missing"),
+        ("setup-python@v4", "setup-python@v5", "built for node20"),
+        ("MODE: fast", "MODE: slow", "variable MODE must be 'fast'"),
+        ("pipeline:", "not: [a", "not a readable pipeline"),
     ],
 )
-def test_a_lossy_repair_is_refused(text, expected):
-    assert any(expected in p for p in problems(WORKFLOW, text))
+def test_a_lossy_repair_is_refused(old, new, expected):
+    assert old in PIPELINE
+    found = problems(WORKFLOW, PIPELINE.replace(old, new))
+    assert any(expected in p for p in found), found
+
+
+def test_rules_it_does_not_know_go_to_a_person():
+    branch = WORKFLOW.replace("failure()", "github.ref == 'refs/heads/main'")
+    assert any("needs a person" in p for p in problems(branch, PIPELINE))
+    job = WORKFLOW.replace(
+        "    strategy:", "    if: github.actor == 'x'\n    strategy:"
+    )
+    assert any("a person must move it" in p for p in problems(job, PIPELINE))
 
 
 def desk():

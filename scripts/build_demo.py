@@ -112,7 +112,7 @@ def update_card(proposal):
     changed = "".join(f"<li>{esc(x)}</li>" for x in u["what_changed"])
     risks = "".join(
         f"<li><b>{esc(r['risk'])}</b> {esc(r['cause'])} "
-        f"<span>Checked against {len(r['runs'])} runs.</span></li>"
+        f"<span>Cites {len(r['runs'])} runs.</span></li>"
         for r in u["risks"]
     )
     actions = "".join(
@@ -154,7 +154,7 @@ def main():
             "fixed and checked",
         ),
         ("Live", len(live), "last run on Harness passed"),
-        ("Used", proposal["update"]["used"], "started by a push, not by me"),
+        ("Used", proposal["update"]["used"], "started by a push or a schedule"),
     ]
     page = (ROOT / "scripts/template.html").read_text()
     values = {

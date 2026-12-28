@@ -6,6 +6,7 @@
  "browser-repro-agent": 18,
  "campaign-watchtower": 5,
  "clinic-voice-agent": 28,
+ "closed-loop-clinic": 31,
  "coding-agent-guard": 137,
  "complaint-signal-detector": 24,
  "device-experience-layer": 24,

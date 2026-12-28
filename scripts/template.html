@@ -66,7 +66,7 @@ button.sq:hover,button.sq[aria-pressed=true]{outline:2px solid var(--ink);outlin
 <body><main>
 <div class="head">
 <h1>Pipeline Rollout Desk</h1>
-<p class="lead">Moves my {{TOTAL}} public projects from GitHub Actions to a new build platform, Harness, a few at a time. An agent repairs what the automatic converter broke, writes the weekly update, and waits for approval before each wave.</p>
+<p class="lead">Moves my {{TOTAL}} public projects from GitHub Actions to a new build platform, Harness, a few at a time. An agent repairs what the automatic converter broke, writes the customer update, and waits for approval before each wave.</p>
 </div>
 
 <section class="board" aria-labelledby="verdict">
@@ -89,7 +89,7 @@ button.sq:hover,button.sq[aria-pressed=true]{outline:2px solid var(--ink);outlin
 <p>Reading the converted files, I found nothing missing in these {{RAW}} projects. All {{RAW}} then failed on their first run, at the same step. The converter keeps GitHub actions built for node20. On a new Harness account the step that runs them accepts node16 and older, until Harness Support turns on a documented setting (<code>CI_GHA_USE_NEKTOS_V2</code>). Before the first run I changed only how each pipeline fetches its code. Then using the previous release of the Python setup action got all {{RAW}} through without waiting.</p>
 
 <h2 id="repair">What the agent repairs</h2>
-<p>The converter lost something in {{LOST}} projects and stopped with an error on {{ERRORS}} more. The usual loss is a rule about when a step runs, in {{CONDITION}} projects. Claude reads both files and writes the repaired pipeline. Code then checks that every command, condition and folder from the original is still there, and refuses the file if one is missing.</p>
+<p>The converter lost something in {{LOST}} projects and stopped with an error on {{ERRORS}} more. The usual loss is a rule about when a step runs, in {{CONDITION}} projects. Claude reads both files and writes the repaired pipeline. Code then checks it line by line: every command in the same order and under the same rule, with the same variables, services and versions. Anything it cannot match is refused, and a rule it does not know goes to a person.</p>
 <div class="ba">
 <div class="wide"><h3>Original GitHub step: run only if the recording exists</h3><pre>- name: Gate on the recorded Claude runs
   if: hashFiles('runs/claude/eval_run3.jsonl') != ''
@@ -126,7 +126,7 @@ python -m rollout.agent</pre></div>
 <script>
 const rows={{DATA}};
 const text={
- before:["{{RAW_PASSED}} of {{RAW}} passed","The first ten projects ran on Harness exactly as the converter wrote them. All ten failed at the same step."],
+ before:["{{RAW_PASSED}} of {{RAW}} passed","The first ten projects ran on Harness as the converter wrote them, apart from how each one fetches its code. All ten failed at the same step."],
  after:["{{LIVE}} live, {{USED}} used","With one setup action swapped, all ten passed and ran the same {{TESTS}} tests as before. The next ten are ready and waiting for approval."]};
 const word={live:"Live. Its last run on Harness passed.",failed:"Failed on Harness, at the setup step.",ready:"Checked and waiting for approval to run.",damaged:"The converter lost something. Needs a repair before it moves.",clean:"Nothing found missing. Not moved yet.",held:"Held back because it uses secrets."};
 let state="after",picked="account-family-map";
