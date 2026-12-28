@@ -72,7 +72,8 @@ button.sq:hover,button.sq[aria-pressed=true]{outline:2px solid var(--ink);outlin
 <section class="board" aria-labelledby="verdict">
 <div class="bar-top"><div class="seg" role="radiogroup" aria-label="Point in the rollout">
 <button type="button" role="radio" aria-checked="false" data-s="before">As converted</button>
-<button type="button" role="radio" aria-checked="true" data-s="after">After the fix</button></div>
+<button type="button" role="radio" aria-checked="false" data-s="after">Wave 1, fixed</button>
+<button type="button" role="radio" aria-checked="true" data-s="latest">After wave 2</button></div>
 <p class="cap">Each square is one project. Select one to see what happened to it.</p></div>
 <div class="vline"><h2 id="verdict" aria-live="polite"></h2><p id="say"></p></div>
 <div class="cols"><div>{{GRID}}</div><div class="info" id="info" aria-live="polite"></div></div>
@@ -87,6 +88,9 @@ button.sq:hover,button.sq[aria-pressed=true]{outline:2px solid var(--ink);outlin
 
 <h2 id="setting">One account setting stopped all {{RAW}}</h2>
 <p>Reading the converted files, I found nothing missing in these {{RAW}} projects. All {{RAW}} then failed on their first run, at the same step. The converter keeps GitHub actions built for node20. On a new Harness account the step that runs them accepts node16 and older, until Harness Support turns on a documented setting (<code>CI_GHA_USE_NEKTOS_V2</code>). Before the first run I changed only how each pipeline fetches its code. Then using the previous release of the Python setup action got all {{RAW}} through without waiting.</p>
+
+<h2 id="second">What wave 2 taught</h2>
+<p>{{WAVE2_FIRST}} of {{WAVE2}} projects passed first time. One failed because it sets up both Node and Python, and Harness kept only the first of the two, so Python fell back to the machine's old 3.10. The pipeline now points to the right version itself, and it passed. {{TWO_LATER}} projects in later waves also set up two languages, so the fix is already in place for them. The other failure is a real one: a sample file in <code>vendor-onboarding-kit</code> is out of date, and the same check has failed on GitHub since December 15. The move did not break it, and until it is fixed the project is not counted as live.</p>
 
 <h2 id="repair">What the agent repairs</h2>
 <p>The converter lost something in {{LOST}} projects and stopped with an error on {{ERRORS}} more. The usual loss is a rule about when a step runs, in {{CONDITION}} projects. Claude reads both files and writes the repaired pipeline. Code then checks it line by line: every command in the same order and under the same rule, with the same variables, services and versions. Anything it cannot match is refused, and a rule it does not know goes to a person.</p>
@@ -104,17 +108,17 @@ button.sq:hover,button.sq[aria-pressed=true]{outline:2px solid var(--ink);outlin
   golive run golive.yml --agent agent:claude_replay --out reports/claude || true</pre></div>
 </div>
 
-<h2 id="update">The update the agent wrote</h2>
-<p>For this one it read {{FILES}} projects' files and checked the live account {{READS}} times through Harness's own MCP server, in read-only mode. An update with a wrong count, or a run that does not exist, is refused. The run cost ${{COST}}.</p>
+<h2 id="update">The update the agent wrote after wave 1</h2>
+<p>It read {{FILES}} projects' files and checked the live account {{READS}} times through Harness's own MCP server, in read-only mode. An update with a wrong count, or a run that does not exist, is refused. The run cost ${{COST}}.</p>
 {{UPDATE}}
 
-<h2 id="approve">The next wave waits for a person</h2>
-<p>The agent picked {{WAVE2}} projects for wave 2 and repaired {{REPAIRED}} of them. Its choice arrives as a <a href="{{CODE}}/pull/1">pull request</a>. Merging it is the approval and starts the wave. The agent has no way to start one itself.</p>
+<h2 id="approve">A wave starts only when a person approves it</h2>
+<p>The agent picked {{WAVE2}} projects for wave 2 and repaired {{REPAIRED}} of them. Its choice arrived as a <a href="{{CODE}}/pull/1">pull request</a>. I merged it, which was the approval and started the wave. The agent has no way to start one itself.</p>
 <p class="cap">{{REASON}}</p>
 </div>
 
 <aside class="side" aria-label="About this build">
-<nav aria-label="On this page"><a href="#used">Live and used</a><a href="#setting">The setting that stopped them</a><a href="#repair">What the agent repairs</a><a href="#update">The update</a><a href="#approve">Approval</a></nav>
+<nav aria-label="On this page"><a href="#used">Live and used</a><a href="#setting">The setting that stopped them</a><a href="#second">What wave 2 taught</a><a href="#repair">What the agent repairs</a><a href="#update">The update</a><a href="#approve">Approval</a></nav>
 <div><h3>Data</h3><p>Nothing is invented. The projects are my own public repositories, and every result comes from a real run on a free Harness account on December 28, 2026. Only tests and checks were moved, never a release. Harness has no access to my GitHub account.</p></div>
 <div><h3>Run it yourself</h3><p>Python 3.12. Moving projects needs a Harness key.</p><pre>pip install -r requirements.txt
 python -m rollout.plan
@@ -127,9 +131,10 @@ python -m rollout.agent</pre></div>
 const rows={{DATA}};
 const text={
  before:["{{RAW_PASSED}} of {{RAW}} passed","The first ten projects ran on Harness as the converter wrote them, apart from how each one fetches its code. All ten failed at the same step."],
- after:["{{LIVE}} live, {{USED}} used","With one setup action swapped, all ten passed and ran the same {{TESTS}} tests as before. The next ten are ready and waiting for approval."]};
-const word={live:"Live. Its last run on Harness passed.",failed:"Failed on Harness, at the setup step.",ready:"Checked and waiting for approval to run.",damaged:"The converter lost something. Needs a repair before it moves.",clean:"Nothing found missing. Not moved yet.",held:"Held back because it uses secrets."};
-let state="after",picked="account-family-map";
+ after:["{{RAW}} of {{RAW}} passed","With one setup action swapped, all ten passed and ran the same {{WAVE1_TESTS}} tests as before. The agent had wave 2 ready, waiting for approval."],
+ latest:["{{LIVE}} live, {{USED}} used","Wave 2 was approved. {{WAVE2_FIRST}} of {{WAVE2}} passed on their first run and one more after a fix. The last one fails a check that also fails on GitHub, so it is not counted as live."]};
+const word={live:"Live. Its last run on Harness passed.",failed:"Failed on Harness.",ready:"Checked and waiting for approval to run.",damaged:"The converter lost something. Needs a repair before it moves.",clean:"Nothing found missing. Not moved yet.",held:"Held back because it uses secrets."};
+let state="latest",picked="account-family-map";
 const sq=[...document.querySelectorAll(".sq")],info=document.getElementById("info");
 function show(){
  document.getElementById("verdict").textContent=text[state][0];
@@ -138,7 +143,7 @@ function show(){
  const r=rows[picked];info.replaceChildren();
  const add=(t,x,to=info)=>{const e=document.createElement(t);e.textContent=x;to.append(e);return e};
  add("h3",picked);add("p",word[r[state]]);
- if(state==="after"&&r.tests)add("p",r.tests+" tests ran, the same number as before the move.");
+ if(state!=="before"&&r[state]==="live")add("p",r.tests+" tests ran, the same number as before the move.");
  if(r.losses.length){add("p","The converter lost:");const u=add("ul","");r.losses.forEach(x=>add("li",x,u))}
 }
 sq.forEach(b=>b.addEventListener("click",()=>{picked=b.dataset.p;show()}));

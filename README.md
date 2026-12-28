@@ -13,9 +13,13 @@ The results are at [pranavgudise.dev/pipeline-rollout-desk](https://pranavgudise
 | Converted with something lost | 57 |
 | Wave 1, run as converted, apart from how each pipeline fetches its code | 0 of 10 passed |
 | Wave 1, after one change | 10 of 10 passed, 133 tests |
+| Wave 2, first run | 8 of 10 passed |
+| Wave 2, after one more fix | 9 of 10 passed, 322 tests |
 | Used, meaning started by a push or a schedule | 0 |
 
 All ten first runs failed for one reason. The converter keeps GitHub actions built for node20, and on a new account the GitHub Action step runs node16 and older until Harness Support turns on `CI_GHA_USE_NEKTOS_V2`. The change was to use `setup-python@v4`.
+
+In wave 2, `clinic-voice-agent` failed because it sets up Node and Python and only the first stayed on the path. `rollout/move.py` now puts the second one there. `vendor-onboarding-kit` still fails: its committed sample file is out of date, and the same check has failed on GitHub since December 15. It is not counted as live.
 
 In one held project the "Roll back" step runs only when a release fails, and the converted step carries no such rule. By the documented default it would run after a good release and be skipped after a bad one. I found that by reading the converted file. It has not been run, and releases are not part of this move.
 

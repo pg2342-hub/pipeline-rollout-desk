@@ -258,5 +258,14 @@
   "seconds": 815,
   "error": null,
   "tests": 20
+ },
+ {
+  "project": "clinic-voice-agent",
+  "as_converted": false,
+  "run": "vgYxsPPcSDWdZY-kYD-msg",
+  "status": "Success",
+  "seconds": 145,
+  "error": null,
+  "tests": 28
  }
 ]

@@ -5,6 +5,8 @@ import html
 import json
 import pathlib
 
+import yaml
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "pipeline-rollout-desk"
 CODE = f"https://github.com/pg2342-hub/{REPO}"
@@ -27,11 +29,26 @@ def load(name):
     return json.loads((ROOT / "data" / name).read_text())
 
 
+def two_languages(project):
+    """Whether one job sets up more than one language, from the converted file."""
+    path = ROOT / f"data/converted/{project}.yml"
+    if not path.exists():
+        return False
+    for item in yaml.safe_load(path.read_text())["pipeline"]["stages"]:
+        for part in item.get("parallel", [item]):
+            steps = part["stage"]["spec"].get("execution", {}).get("steps", [])
+            uses = [s.get("step", {}).get("spec", {}).get("uses", "") for s in steps]
+            if sum(u.startswith("actions/setup-") for u in uses) > 1:
+                return True
+    return False
+
+
 def states(plan, runs, proposal):
     """What each project looked like at each point of the rollout."""
     first = {r["project"]: r for r in runs if r["as_converted"]}
     fixed = {r["project"]: r for r in runs if not r["as_converted"]}
     second = set(proposal["wave"]["projects"])
+    # The newest run counts, so a project that was fixed after a failure shows as live.
     result = {}
     for row in plan:
         name = row["project"]
@@ -42,13 +59,14 @@ def states(plan, runs, proposal):
         else:
             waiting = "clean"
         before = "failed" if name in first else waiting
+        latest = waiting
         if name in fixed:
-            after = "live" if fixed[name]["status"] == "Success" else "failed"
-        else:
-            after = "ready" if name in second else waiting
+            latest = "live" if fixed[name]["status"] == "Success" else "failed"
+        after = latest if name in first else "ready" if name in second else waiting
         result[name] = {
             "before": before,
             "after": after,
+            "latest": latest,
             "group": 1 if name in first else 2 if name in second else 3,
             "losses": sorted({LOSS[x["kind"]] for x in row["losses"]}),
             "tests": fixed.get(name, {}).get("tests"),
@@ -131,12 +149,21 @@ def main():
     plan, runs, proposal = load("plan.json"), load("runs.json"), load("proposal.json")
     rows = states(plan, runs, proposal)
     expected = load("expected_tests.json")
-    fixed = [r for r in runs if not r["as_converted"]]
+    fixed = {r["project"]: r for r in runs if not r["as_converted"]}.values()
     raw = [r for r in runs if r["as_converted"]]
     live = [r for r in fixed if r["status"] == "Success"]
     tests = sum(r["tests"] for r in live)
     if any(r["tests"] != expected[r["project"]] for r in live):
         raise SystemExit("a live project ran a different number of tests than expected")
+    first_tries = {}
+    for r in runs:
+        if not r["as_converted"] and r["project"] in proposal["wave"]["projects"]:
+            first_tries.setdefault(r["project"], r)
+    first_tries = first_tries.values()
+    two_later = sum(
+        two_languages(r["project"]) and r["project"] not in {x["project"] for x in runs}
+        for r in plan
+    )
     errors = sum(any(x["kind"] == "converter error" for x in r["losses"]) for r in plan)
     lost = sum(bool(r["losses"]) for r in plan) - errors
     repaired = sum(
@@ -148,11 +175,7 @@ def main():
     steps = [
         ("Projects", len(plan), "with a GitHub workflow"),
         ("Converted", len(plan) - errors, "by the open-source converter"),
-        (
-            "Prepared",
-            len(live) + len(proposal["wave"]["projects"]),
-            "fixed and checked",
-        ),
+        ("Run on Harness", len(fixed), "in two approved waves"),
         ("Live", len(live), "last run on Harness passed"),
         ("Used", proposal["update"]["used"], "started by a push or a schedule"),
     ]
@@ -174,6 +197,9 @@ def main():
         "CALLS": proposal["calls"],
         "READS": proposal["harness_reads"],
         "FILES": proposal["files_read"],
+        "WAVE1_TESTS": sum(expected[r["project"]] for r in raw),
+        "WAVE2_FIRST": sum(r["status"] == "Success" for r in first_tries),
+        "TWO_LATER": two_later,
         "GRID": grid(rows),
         "FUNNEL": funnel(steps),
         "UPDATE": update_card(proposal),
