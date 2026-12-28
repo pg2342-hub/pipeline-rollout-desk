@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Rollout Desk</title>
+<meta name="description" content="Moving 105 real projects to a new build platform in waves: {{RAW_PASSED}} of {{RAW}} passed as converted, {{LIVE}} of {{RAW}} after one fix, and {{USED}} are used yet.">
+<style>
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:40em}
+.board{margin:32px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.bar-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 24px;border-bottom:1px solid var(--rule)}
+.seg{display:flex;width:fit-content;max-width:100%;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
+.seg button{min-height:38px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 15px/1 var(--sans);cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.cap{margin:0;color:var(--ink-2);font-size:15px}
+.vline{padding:22px 24px 4px}
+.vline h2{all:unset;display:block;font:300 34px/1.15 var(--serif)}
+.vline p{margin:8px 0 0;font-size:17px;max-width:46em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 32px;padding:4px 24px 22px}
+.grp h3{margin:18px 0 10px;font:400 18px/1.2 var(--serif)}
+.grp h3 span{font:400 14px/1.3 var(--sans);color:var(--ink-2);margin-left:8px}
+.sqs{display:flex;flex-wrap:wrap;gap:6px}
+button.sq{width:26px;height:26px;min-height:0;padding:0;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper);cursor:pointer}
+button.sq:hover,button.sq[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.live{background:var(--green)!important;border-color:var(--green)!important}
+.failed{background:var(--ink)!important;border-color:var(--ink)!important}
+.ready{background:var(--green-wash)!important;border-color:var(--green)!important}
+.damaged{background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 6px)!important;border-color:var(--ink)!important}
+.held{border-style:dashed!important;border-color:var(--ink-2)!important}
+.info{align-self:start;margin-top:18px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);padding:16px 18px;min-height:170px;font-size:15px}
+.info h3{margin:0 0 6px;font:500 14px/1.4 var(--mono);overflow-wrap:anywhere}
+.info p{margin:0 0 8px}
+.info ul{margin:0;padding-left:18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--rule);background:var(--paper)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start}
+.content h2{scroll-margin-top:24px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0;white-space:pre-wrap}
+.point{font-size:17px;max-width:42em}
+.fun svg{display:block;width:100%;height:auto}
+.fl{font:500 16px var(--sans);fill:var(--ink)}
+.fn{font:400 13px var(--sans);fill:var(--ink-2)}
+.fv{font:300 24px var(--serif);fill:var(--ink)}
+.upd{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:22px 24px}
+.upd .hl{margin:0;font:300 24px/1.3 var(--serif)}
+.upd h3{margin:20px 0 6px;font:500 15px/1.3 var(--sans)}
+.upd ul{margin:0;padding-left:20px;font-size:15px}
+.upd li{margin:4px 0}.upd li b{font-weight:500}.upd li span{color:var(--ink-2)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ba div{min-width:0}
+.ba h3{margin:0 0 6px;font:500 14px/1.3 var(--sans)}
+.ba pre{margin:0;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ba .wide{grid-column:1/-1}
+@media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static;margin-top:48px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.bar-top,.vline,.cols,.legend{padding-left:16px;padding-right:16px}.vline h2{font-size:28px}.ba{grid-template-columns:minmax(0,1fr)}.seg button{padding:0 14px;font-size:14px}.grp h3 span{display:block;margin:4px 0 0}.fun{overflow-x:auto}.fun svg{min-width:560px}}
+</style>
+</head>
+<body><main>
+<div class="head">
+<h1>Pipeline Rollout Desk</h1>
+<p class="lead">Moves my {{TOTAL}} public projects from GitHub Actions to a new build platform, Harness, a few at a time. An agent repairs what the automatic converter broke, writes the weekly update, and waits for approval before each wave.</p>
+</div>
+
+<section class="board" aria-labelledby="verdict">
+<div class="bar-top"><div class="seg" role="radiogroup" aria-label="Point in the rollout">
+<button type="button" role="radio" aria-checked="false" data-s="before">As converted</button>
+<button type="button" role="radio" aria-checked="true" data-s="after">After the fix</button></div>
+<p class="cap">Each square is one project. Select one to see what happened to it.</p></div>
+<div class="vline"><h2 id="verdict" aria-live="polite"></h2><p id="say"></p></div>
+<div class="cols"><div>{{GRID}}</div><div class="info" id="info" aria-live="polite"></div></div>
+<div class="legend"><span><i class="live"></i>Live, last run passed</span><span><i class="failed"></i>Ran and failed</span><span><i class="ready"></i>Repaired or checked, waiting for approval</span><span><i class="damaged"></i>Lost something in conversion</span><span><i></i>No loss found, not moved yet</span><span><i class="held"></i>Held, uses secrets</span></div>
+</section>
+
+<div class="layout">
+<div class="content">
+<h2 id="used">Live is not the same as used</h2>
+<p class="point">{{LIVE}} projects run on Harness and ran the same {{TESTS}} tests they run elsewhere. None is used yet. Every run was started by this rollout, and no pipeline has a trigger, so a push to the code still starts nothing there. Counting only live projects would hide that.</p>
+<div class="fun">{{FUNNEL}}</div>
+
+<h2 id="setting">One account setting stopped all {{RAW}}</h2>
+<p>Reading the converted files, I found nothing missing in these {{RAW}} projects. All {{RAW}} then failed on their first run, at the same step. The converter keeps GitHub actions built for node20. On a new Harness account the step that runs them accepts node16 and older, until Harness Support turns on a documented setting (<code>CI_GHA_USE_NEKTOS_V2</code>). Using the previous release of the Python setup action got all {{RAW}} through without waiting.</p>
+
+<h2 id="repair">What the agent repairs</h2>
+<p>The converter lost something in {{LOST}} projects and stopped with an error on {{ERRORS}} more. The usual loss is a rule about when a step runs, in {{CONDITION}} projects. Claude reads both files and writes the repaired pipeline. Code then checks that every command, condition and folder from the original is still there, and refuses the file if one is missing.</p>
+<div class="ba">
+<div class="wide"><h3>Original GitHub step: run only if the recording exists</h3><pre>- name: Gate on the recorded Claude runs
+  if: hashFiles('runs/claude/eval_run3.jsonl') != ''
+  run: golive run golive.yml --agent agent:claude_replay --out reports/claude || true</pre></div>
+<div><h3>Converted: the rule is gone</h3><pre>command: golive run golive.yml
+  --agent agent:claude_replay
+  --out reports/claude || true</pre></div>
+<div><h3>Repaired: the rule is back</h3><pre>command: |
+  if [ ! -f runs/claude/eval_run3.jsonl ]; then
+    echo "... is missing, skipping"; exit 0
+  fi
+  golive run golive.yml --agent agent:claude_replay --out reports/claude || true</pre></div>
+</div>
+
+<h2 id="update">The update the agent wrote</h2>
+<p>For this one it read {{FILES}} projects' files and checked the live account {{READS}} times through Harness's own MCP server, in read-only mode. An update with a wrong count, or a run that does not exist, is refused. The run cost ${{COST}}.</p>
+{{UPDATE}}
+
+<h2 id="approve">The next wave waits for a person</h2>
+<p>The agent picked {{WAVE2}} projects for wave 2 and repaired {{REPAIRED}} of them. Its choice arrives as a <a href="{{CODE}}/pull/1">pull request</a>. Merging it is the approval and starts the wave. The agent has no way to start one itself.</p>
+<p class="cap">{{REASON}}</p>
+</div>
+
+<aside class="side" aria-label="About this build">
+<nav aria-label="On this page"><a href="#used">Live and used</a><a href="#setting">The setting that stopped them</a><a href="#repair">What the agent repairs</a><a href="#update">The update</a><a href="#approve">Approval</a></nav>
+<div><h3>Data</h3><p>Nothing is invented. The projects are my own public repositories, and every result comes from a real run on a free Harness account on December 28, 2026. Only tests and checks were moved, never a release. Harness has no access to my GitHub account.</p></div>
+<div><h3>Run it yourself</h3><p>Python 3.12. Moving projects needs a Harness key.</p><pre>pip install -r requirements.txt
+python -m rollout.plan
+python -m rollout.agent</pre></div>
+<div><a class="pill" href="{{CODE}}">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const rows={{DATA}};
+const text={
+ before:["{{RAW_PASSED}} of {{RAW}} passed","The first ten projects ran on Harness exactly as the converter wrote them. All ten failed at the same step."],
+ after:["{{LIVE}} live, {{USED}} used","With one setup action swapped, all ten passed and ran the same {{TESTS}} tests as before. The next ten are ready and waiting for approval."]};
+const word={live:"Live. Its last run on Harness passed.",failed:"Failed on Harness, at the setup step.",ready:"Checked and waiting for approval to run.",damaged:"The converter lost something. Needs a repair before it moves.",clean:"Nothing found missing. Not moved yet.",held:"Held back because it uses secrets."};
+let state="after",picked="account-family-map";
+const sq=[...document.querySelectorAll(".sq")],info=document.getElementById("info");
+function show(){
+ document.getElementById("verdict").textContent=text[state][0];
+ document.getElementById("say").textContent=text[state][1];
+ sq.forEach(b=>{b.className="sq "+rows[b.dataset.p][state];b.setAttribute("aria-pressed",String(b.dataset.p===picked))});
+ const r=rows[picked];info.replaceChildren();
+ const add=(t,x,to=info)=>{const e=document.createElement(t);e.textContent=x;to.append(e);return e};
+ add("h3",picked);add("p",word[r[state]]);
+ if(state==="after"&&r.tests)add("p",r.tests+" tests ran, the same number as before the move.");
+ if(r.losses.length){add("p","The converter lost:");const u=add("ul","");r.losses.forEach(x=>add("li",x,u))}
+}
+sq.forEach(b=>b.addEventListener("click",()=>{picked=b.dataset.p;show()}));
+const seg=[...document.querySelectorAll(".seg button")];
+seg.forEach((b,i)=>{b.addEventListener("click",()=>{state=b.dataset.s;seg.forEach(x=>x.setAttribute("aria-checked",String(x===b)));show()});
+ b.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=seg[(i+1)%seg.length];n.focus();n.click()}})});
+show();
+</script></body></html>

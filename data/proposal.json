@@ -1,0 +1,92 @@
+{
+ "cost": 0.912,
+ "calls": 61,
+ "harness_reads": 26,
+ "files_read": 19,
+ "saves": 13,
+ "wave": {
+  "projects": [
+   "complaint-signal-detector",
+   "clinic-voice-agent",
+   "closed-loop-clinic",
+   "margin-bridge-tieout",
+   "device-experience-layer",
+   "alert-lookback-agent",
+   "notice-simulator",
+   "auth-letter-desk",
+   "coding-agent-guard",
+   "vendor-onboarding-kit"
+  ],
+  "reason": "Seven of these were damaged by the converter, and they cover lost file conditions, folders, version matrices, always-run summaries and a Postgres service. Three are clean and only needed older setup actions. No test or check step is left out, but closed-loop-clinic drops the npm download cache, summaries print to the step log, and in complaint-signal-detector, margin-bridge-tieout and device-experience-layer the second job now waits for the first to pass. All ten pipelines passed the checker but none has run on Harness yet, and closed-loop-clinic is the most likely to fail because its database setup is new."
+ },
+ "update": {
+  "headline": "10 of 105 projects are live on Harness, but none is used yet. The next 10 are ready for your approval.",
+  "on_harness": 10,
+  "live": 10,
+  "used": 0,
+  "what_changed": [
+   "10 projects are on Harness. The last run of each one passed.",
+   "All 10 are live and unused. Every run so far was started by this rollout. None of the 10 pipelines has a trigger, so a push does not start a run.",
+   "All 10 failed on their first run and passed on their second. The fix was to use an older version of the Python setup action.",
+   "The next wave has 10 projects. The converter damaged 7 of them, and those pipelines are now repaired. The other 3 only needed older setup actions.",
+   "The 10 new pipelines passed a comparison with your GitHub workflows. They have not run on Harness yet.",
+   "90 projects are waiting, including these 10. Another 5 use secrets and are held out."
+  ],
+  "risks": [
+   {
+    "risk": "The live projects do not protect your code yet. A bad push will not start a Harness run.",
+    "cause": "No pipeline has a trigger. The passing runs were all started by the rollout.",
+    "runs": [
+     "a7deJLu4QhWUSD8aSEgxYQ",
+     "2ridIEZnRGGSWLOVffkPvw",
+     "dHmx1swRRcS1CHew3b06Wg",
+     "wJq9iAgqTMKi_6-ryOsPrg",
+     "Gz059qFxQmioGtFcUklj8A",
+     "wMNCGnXpTC2oQ8ZscEdAFw",
+     "zby9SShdTQ6Y9opd1fGr5A",
+     "nMEmfkOFSJenSQcuIe5V7A",
+     "fIcPYPGxQh6IgkhkbObNJg",
+     "Qev-1XZGTGSQEsZuhUPk_A"
+    ]
+   },
+   {
+    "risk": "Projects that use newer GitHub actions will fail on Harness until they are changed.",
+    "cause": "The first run of all 10 projects stopped at setup-python@v5. That action needs node20. The Harness step on this account accepts node16 and older. Some later projects use actions that may have no older version that works.",
+    "runs": [
+     "5_KJ6mrGQz2qZkurD3wZTg",
+     "vPZihNM-RAOXTp75f8Q9aQ",
+     "mEg5NVpKS_O9lOwfZajcZA",
+     "4qjTPDR4QUyh4fpzxd3F2Q",
+     "8rR1ml3sS1iMp2zCqDHkbA",
+     "vNTeVLzsTKCMiN-q2iamJg",
+     "EsvvW3LuRXi2yEJM_xoMdA",
+     "GdKaXlM9RkGOXiP8HI09Rw",
+     "SV1HtT0jSM6W3DoL2upAng",
+     "xqADO8hLRieMUGqubCWKgQ"
+    ]
+   }
+  ],
+  "next_actions": [
+   {
+    "who": "You",
+    "action": "Approve or change the next wave of 10 projects.",
+    "by": "before the wave runs"
+   },
+   {
+    "who": "You",
+    "action": "Pick one live project to get a push trigger first. That is how it becomes used.",
+    "by": "before the wave after this one"
+   },
+   {
+    "who": "You",
+    "action": "Ask Harness Support to turn on CI_GHA_USE_NEKTOS_V2. This lets newer actions run.",
+    "by": "before the wave after this one"
+   },
+   {
+    "who": "Rollout",
+    "action": "Run the approved wave and report each result. Watch closed-loop-clinic first, because its database setup is new.",
+    "by": "after you approve"
+   }
+  ]
+ }
+}

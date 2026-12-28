@@ -1,28 +1,32 @@
 # Pipeline rollout desk
 
-Moves a set of real projects onto a new CI/CD platform in waves, and checks what each conversion lost before anything goes live.
+Moves my own public projects from GitHub Actions to Harness in waves. An agent repairs what the automatic converter broke, writes the customer update and proposes the next wave. A person approves each wave by merging it.
 
-The projects are my own public repositories, 105 of them with a CI workflow. The platform is Harness, using its open-source converter, `harness-migrate` 0.46.1.
+The results are at [pranavgudise.dev/pipeline-rollout-desk](https://pranavgudise.dev/pipeline-rollout-desk/).
 
-## What the conversion check found
+## Results so far
 
-| Result | Projects |
+| | Projects |
 |---|---|
-| Converted, nothing detected missing | 45 |
-| Converted, but something was lost | 57 |
-| Converter stopped with an error | 3 |
+| With a GitHub workflow | 105 |
+| Converted by `harness-migrate` 0.46.1 | 102 |
+| Converted with something lost | 57 |
+| Wave 1, run exactly as converted | 0 of 10 passed |
+| Wave 1, after one change | 10 of 10 passed, 133 tests |
+| Used, meaning started by something other than this rollout | 0 |
 
-The most common loss is a rule about when a step runs. In one project the "Roll back" step runs only when a release fails. The converted step carries no such rule. By the platform's documented default it would run after a good release and be skipped after a bad one. I found that by reading the converted file; it has not been run.
+All ten first runs failed for one reason. The converter keeps GitHub actions built for node20, and on a new account the GitHub Action step runs node16 and older until Harness Support turns on `CI_GHA_USE_NEKTOS_V2`. The change was to use `setup-python@v4`.
 
-The check reads files only. A project counts as moved once its pipeline has run on the new platform, and none has yet.
+In one held project the "Roll back" step runs only when a release fails, and the converted step carries no such rule. By the documented default it would run after a good release and be skipped after a bad one. I found that by reading the converted file. It has not been run, and releases are not part of this move.
 
-## Waves
+## How it works
 
-1. Ten small projects with clean conversions
-2. The other 35 clean conversions
-3. 55 projects that need a fix first
+1. `rollout/check.py` compares each workflow with the converter's pipeline and lists what was lost.
+2. `rollout/plan.py` sorts projects into waves. Five that use secrets are held.
+3. `rollout/agent.py` gives Claude the live account through Harness's own MCP server, in read-only mode, plus tools that can only write a proposal. `rollout/repair.py` refuses a repaired pipeline that drops a command, a condition or a folder. An update with a wrong count or a run that does not exist is refused too.
+4. The proposal becomes a pull request. Merging it starts `rollout/move.py`, which puts the pipelines on Harness, runs them and counts the tests that ran.
 
-Five projects that use secrets are held back, including the ones that release to production.
+Harness has no access to the GitHub account. The repositories are public, so each pipeline clones its own.
 
 ## Run it
 
@@ -30,6 +34,7 @@ Five projects that use secrets are held back, including the ones that release to
 pip install -r requirements.txt
 python -m rollout.plan
 python -m pytest -q
+python scripts/build_demo.py
 ```
 
-`data/workflows` holds the original workflows, `data/converted` what the converter wrote (`harness-migrate github convert --downgrade`), and `data/plan.json` the wave and findings for every project.
+`rollout.move` and `rollout.agent` also need `HARNESS_API_KEY`, and the agent needs `ANTHROPIC_API_KEY` and Node 20 or newer.
