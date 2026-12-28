@@ -20,7 +20,7 @@ def executions(harness):
         data = harness.call(
             "POST",
             "/pipeline/api/pipelines/execution/summary",
-            body="{}",
+            body=json.dumps({"filterType": "PipelineExecution"}),
             params={"page": page, "size": 50},
             content_type="application/json",
         )
