@@ -1,0 +1,71 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install anthropic golive-gate==0.1.1 ruff
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: ruff check --select E,F,W --ignore E501 .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: unittestsguardrailsmetricssummarychecksclaudecallwithastandinclient
+              name: Unit tests guardrails metrics summary checks Claude call with
+                a stand-in client
+              spec:
+                command: python -m unittest -v
+              timeout: ""
+              type: Run
+          - step:
+              identifier: negativecontrolmustbeblocked
+              name: Negative control must be blocked
+              spec:
+                command: |
+                  PYTHONPATH=. golive run eval/golive.naive.yml --out /tmp/naive || true
+                  python -c "import json,sys; d=json.load(open('/tmp/naive/results.json'))['decision']; print('naive:', d); sys.exit(d != 'no-go')"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: gateontherecordedliverunrulechecks
+              name: Gate on the recorded live run rule checks
+              spec:
+                command: PYTHONPATH=. golive run eval/golive.live.yml --out /tmp/live
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

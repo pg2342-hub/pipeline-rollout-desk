@@ -1,0 +1,78 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-node@v4
+                with:
+                  node-version: "22"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: schedulerandworkertests
+              name: Scheduler and Worker tests
+              spec:
+                command: node --test test/*.test.js
+              timeout: ""
+              type: Run
+          - step:
+              identifier: action1
+              name: action1
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -e ".[dev]"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: ruff check . && ruff format --check .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: pytest -q
+              timeout: ""
+              type: Run
+          - step:
+              identifier: scoretherecordedtestcalls
+              name: Score the recorded test calls
+              spec:
+                command: |
+                  for d in calls/runs/*/; do [ -d "$d" ] && python scripts/score_calls.py --label "$(basename "$d")"; done; true
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

@@ -1,0 +1,69 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: ${{ matrix.python-version }}
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -e ".[dev]"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: ruff check . && ruff format --check .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: teststherecordedliveclauderunisgradedonceitexists
+              name: Tests the recorded live Claude run is graded once it exists
+              spec:
+                command: pytest -q
+              timeout: ""
+              type: Run
+          - step:
+              identifier: replayeverythingandcheckthecommittedresultsarecurrent
+              name: Replay everything and check the committed results are current
+              spec:
+                command: |
+                  python scripts/run_all.py
+                  git diff --exit-code reports/results.json || { echo "results.json is stale; run scripts/run_all.py and docs/build_page.py"; exit 1; }
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      strategy:
+        matrix:
+          exclude: null
+          python-version:
+          - "3.10"
+          - "3.12"
+      type: CI

@@ -1,0 +1,150 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-node@v4
+                with:
+                  cache: npm
+                  node-version: "22"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: npm ci
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: npm run typecheck
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: npm test
+              timeout: ""
+              type: Run
+          - step:
+              identifier: action1
+              name: action1
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script3
+              name: script3
+              spec:
+                command: pip install golive-gate==0.1.1 pyyaml
+              timeout: ""
+              type: Run
+          - step:
+              identifier: thekeywordcutoffshortcutmustbeblockednogo
+              name: The keyword-cutoff shortcut must be blocked no-go
+              spec:
+                command: |
+                  npm run baseline
+                  set +e
+                  golive run evals/golive.baseline.yml --out reports/baseline
+                  test $? -eq 1
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI
+  - stage:
+      identifier: gate
+      name: gate
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action2
+              name: action2
+              spec:
+                uses: actions/setup-node@v4
+                with:
+                  cache: npm
+                  node-version: "22"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script4
+              name: script4
+              spec:
+                command: npm ci
+              timeout: ""
+              type: Run
+          - step:
+              identifier: action3
+              name: action3
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script5
+              name: script5
+              spec:
+                command: pip install golive-gate==0.1.1 pyyaml
+              timeout: ""
+              type: Run
+          - step:
+              identifier: golivegateontherecordedrun
+              name: Go-live gate on the recorded run
+              spec:
+                command: |
+                  npm run trace
+                  set +e
+                  golive run evals/golive.yml --out reports/recorded
+                  code=$?
+                  cat reports/recorded/report.md >> "$GITHUB_STEP_SUMMARY"
+                  test "$code" -eq 0
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script6
+              name: script6
+              spec:
+                command: echo "No recorded live run yet; run the 'Record a live run'
+                  workflow."
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

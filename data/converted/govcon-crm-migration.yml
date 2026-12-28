@@ -1,0 +1,81 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -r requirements.txt
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: ruff check .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: pytest -q
+              timeout: ""
+              type: Run
+          - step:
+              identifier: rulesonlyimportmustfailthegolivegate
+              name: Rules-only import must fail the go-live gate
+              spec:
+                command: |
+                  if golive run golive.yml --agent agents:rules_agent --runs 1 --out ../out/eval/rules; then
+                    echo "rules baseline unexpectedly passed the gate"; exit 1
+                  fi
+              timeout: ""
+              type: Run
+          - step:
+              identifier: recordedclauderunisgradedagainandmusthavenocriticalerror
+              name: Recorded Claude run is graded again and must have no critical
+                error
+              spec:
+                command: |
+                  golive run golive.yml --agent agents:recorded_claude --runs 3 --out ../out/eval/claude || true
+                  python -c "import json,sys; s=json.load(open('../out/eval/claude/results.json'))['summary']['by_run']; print(s); sys.exit(any(r['critical'] for r in s))"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: migrationdryrunrulesoffline
+              name: Migration dry run rules offline
+              spec:
+                command: python -m migrate.pipeline --resolver rules --out out/rules
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

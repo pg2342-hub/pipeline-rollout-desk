@@ -1,0 +1,75 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: testandparity
+      name: test-and-parity
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  cache: pip
+                  python-version: "3.13"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -r requirements.txt
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: scripts/fetch_sources.sh
+              timeout: ""
+              type: Run
+          - step:
+              identifier: unittestsandtectonsowntestcases
+              name: Unit tests and Tectons own test cases
+              spec:
+                command: pytest -q tests
+              timeout: ""
+              type: Run
+          - step:
+              identifier: convertchecksavedtranslationsandrunparityontectonsdemodatanoapicalls
+              name: Convert check saved translations and run parity on Tectons demo
+                data no API calls
+              spec:
+                command: python scripts/run_all.py --events 1000
+              timeout: ""
+              type: Run
+          - step:
+              identifier: action1
+              name: action1
+              spec:
+                uses: actions/upload-artifact@v4
+                with:
+                  name: results
+                  path: |
+                    results/
+                    generated/
+              timeout: ""
+              type: Action
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

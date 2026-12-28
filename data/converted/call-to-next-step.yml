@@ -1,0 +1,65 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -r requirements.txt
+              timeout: ""
+              type: Run
+          - step:
+              identifier: unittests
+              name: Unit tests
+              spec:
+                command: PYTHONPATH=. pytest -q
+              timeout: ""
+              type: Run
+          - step:
+              identifier: keywordbaselineexpectednogo
+              name: Keyword baseline expected NO-GO
+              spec:
+                command: |
+                  set +e
+                  PYTHONPATH=. golive run eval/golive.yml --out reports/ci/keyword
+                  test $? -eq 1
+              timeout: ""
+              type: Run
+          - step:
+              identifier: recordedclaudedraftsguardedtheprototypemustpassthegate
+              name: Recorded Claude drafts guarded the prototype must pass the gate
+              spec:
+                command: PYTHONPATH=. golive run eval/golive.yml --agent agents:recorded_guarded
+                  --out reports/ci/guarded
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

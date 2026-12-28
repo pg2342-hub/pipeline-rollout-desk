@@ -1,0 +1,63 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -r requirements.txt
+              timeout: ""
+              type: Run
+          - step:
+              identifier: tests
+              name: Tests
+              spec:
+                command: python -m pytest -q tests
+              timeout: ""
+              type: Run
+          - step:
+              identifier: keywordbaselineexpectednogo
+              name: Keyword baseline expected NO-GO
+              spec:
+                command: golive run golive.yml --agent agent:rules_agent --out reports/rules
+                  || true
+              timeout: ""
+              type: Run
+          - step:
+              identifier: gateontherecordedclauderuns
+              name: Gate on the recorded Claude runs
+              spec:
+                command: golive run golive.yml --agent agent:claude_replay --out reports/claude
+                  || true
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

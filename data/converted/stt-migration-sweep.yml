@@ -1,0 +1,47 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: unittestscodechecks
+              name: Unit tests code checks
+              spec:
+                command: python -m unittest discover -s tests -v
+              timeout: ""
+              type: Run
+          - step:
+              identifier: recheckeverypublishedpatch
+              name: Re-check every published patch
+              spec:
+                command: python -m sweep.verify
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

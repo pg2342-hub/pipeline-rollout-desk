@@ -1,0 +1,82 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -r requirements.txt
+              timeout: ""
+              type: Run
+          - step:
+              identifier: lint
+              name: Lint
+              spec:
+                command: ruff check .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: testsinventedfixturetablesnonetwork
+              name: Tests invented fixture tables no network
+              spec:
+                command: python -m pytest -q tests
+              timeout: ""
+              type: Run
+          - step:
+              identifier: goldenanswersstillcomputeonthecommittedtables
+              name: Golden answers still compute on the committed tables
+              spec:
+                command: python -m scripts.make_golden
+              timeout: ""
+              type: Run
+          - step:
+              identifier: gateontherecordedsemanticlayerrunsreportonlygoornogopassesacrashfails
+              name: Gate on the recorded semantic-layer runs report only GO or NO-GO
+                passes a crash fails
+              spec:
+                command: |
+                  set +e
+                  golive run golive.yml --agent agents:semantic_replay --out reports/semantic
+                  code=$?
+                  cat reports/semantic/report.md >> "$GITHUB_STEP_SUMMARY"
+                  test "$code" -eq 0 || test "$code" -eq 1
+              timeout: ""
+              type: Run
+          - step:
+              identifier: sqlwritingbaselineonthesamequestionsreportonly
+              name: SQL-writing baseline on the same questions report only
+              spec:
+                command: golive run golive.yml --agent agents:sqlwriter_replay --out
+                  reports/sqlwriter || true
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

@@ -1,0 +1,62 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-node@v4
+                with:
+                  cache: npm
+                  node-version: "22"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: npm ci
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: npm run typecheck
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: npm test
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script3
+              name: script3
+              spec:
+                command: npx tsx scripts/build-page.ts --check
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

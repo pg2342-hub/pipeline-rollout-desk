@@ -1,0 +1,143 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-node@v4
+                with:
+                  cache: npm
+                  node-version: "22"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: npm ci
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: npm run typecheck
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: npm test
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI
+  - stage:
+      identifier: deploy
+      name: deploy
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action1
+              name: action1
+              spec:
+                uses: actions/setup-node@v4
+                with:
+                  cache: npm
+                  node-version: "22"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script3
+              name: script3
+              spec:
+                command: npm ci
+              timeout: ""
+              type: Run
+          - step:
+              identifier: d1databaseandschema
+              name: D1 database and schema
+              spec:
+                command: scripts/ci_d1.sh
+              timeout: ""
+              type: Run
+          - step:
+              identifier: admintokenderivedneverstored
+              name: Admin token derived never stored
+              spec:
+                command: |
+                  t=$(printf '%s:admin' "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -c1-48); echo "::add-mask::$t"; echo "ADMIN_TOKEN=$t" >> "$GITHUB_ENV"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: deploywithsecrets
+              name: Deploy with secrets
+              spec:
+                command: |
+                  node -e 'console.log(JSON.stringify({SEC_USER_AGENT: process.env.SEC_USER_AGENT, ADMIN_TOKEN: process.env.ADMIN_TOKEN}))' > .secrets.json
+                  npx wrangler deploy --secrets-file .secrets.json
+                  rm .secrets.json
+                envVariables:
+                  SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+              timeout: ""
+              type: Run
+          - step:
+              identifier: smoketestthelivemcpendpoint
+              name: Smoke test the live MCP endpoint
+              spec:
+                command: |
+                  sleep 5
+                  curl -sf -X POST https://form-d-deal-desk.pg2342.workers.dev/mcp -H 'Content-Type: application/json' \
+                    -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const n=JSON.parse(s).result.tools.length;if(n!==4)process.exit(1);console.log("tools:",n)})'
+              timeout: ""
+              type: Run
+          - step:
+              identifier: backfillmanualrunsonly
+              name: Backfill manual runs only
+              spec:
+                command: |
+                  for i in $(seq 1 ${{ inputs.backfill_runs }}); do
+                    curl -sf -X POST https://form-d-deal-desk.pg2342.workers.dev/admin/ingest -H "Authorization: Bearer $ADMIN_TOKEN" | tr -d '\n' | cut -c1-300; echo
+                    sleep 2
+                  done
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI
+      variables:
+      - name: CLOUDFLARE_ACCOUNT_ID
+        type: String
+        value: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: CLOUDFLARE_API_TOKEN
+        type: String
+        value: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      when:
+        pipelineStatus: Success

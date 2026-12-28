@@ -1,0 +1,128 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: ${{ matrix.python-version }}
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -e ".[dev]"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: ruff check . && ruff format --check .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: pytest -q
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      strategy:
+        matrix:
+          exclude: null
+          python-version:
+          - "3.10"
+          - "3.12"
+      type: CI
+  - stage:
+      identifier: gate
+      name: gate
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action1
+              name: action1
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script3
+              name: script3
+              spec:
+                command: pip install -e .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: golivegatefailsthejobonnogo
+              name: Go-live gate fails the job on no-go
+              spec:
+                command: golive run eval/golive.yml --out golive-report
+              timeout: ""
+              type: Run
+          - step:
+              identifier: thepayeepivotmuststaynogo
+              name: The payee pivot must stay no-go
+              spec:
+                command: |
+                  if golive run eval/golive.yml --agent agent:pivot_drafter --out pivot-report; then
+                    echo "the pivot passed the gate, so the eval is too easy"; exit 1
+                  fi
+              timeout: ""
+              type: Run
+          - step:
+              identifier: seedsweepthecasesonseedstheywerenotwrittenwith
+              name: Seed sweep the cases on seeds they were not written with
+              spec:
+                command: python scripts/seed_sweep.py
+              timeout: ""
+              type: Run
+          - step:
+              identifier: backtest18of20causeskeptineveryclose
+              name: Back-test 18 of 20 causes kept in every close
+              spec:
+                command: python -m vcg.backtest
+              timeout: ""
+              type: Run
+          - step:
+              identifier: jobsummary
+              name: Job summary
+              spec:
+                command: cat golive-report/report.md >> "$GITHUB_STEP_SUMMARY"
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

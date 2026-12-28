@@ -1,0 +1,108 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: ${{ matrix.python-version }}
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -e ".[dev]"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: ruff check .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: pytest -q
+              timeout: ""
+              type: Run
+          - step:
+              identifier: samplereportbuilds
+              name: Sample report builds
+              spec:
+                command: python -m stallmon report data/threads.jsonl data/users.json
+                  --as-of 2026-11-20T17:00:00Z --out reports
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      strategy:
+        matrix:
+          exclude: null
+          python-version:
+          - "3.10"
+          - "3.12"
+      type: CI
+  - stage:
+      identifier: gate
+      name: gate
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: golivegateon28labeledthreads
+              name: Go-live gate on 28 labeled threads
+              spec:
+                env:
+                  PYTHONPATH: ${{ github.workspace }}
+                uses: pg2342-hub/golive-gate@main
+                with:
+                  config: evals/golive.yml
+                  strict: "true"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: thegatemustblockamonitorthatmissesstalledthreads
+              name: The gate must block a monitor that misses stalled threads
+              spec:
+                command: |
+                  pip install "git+https://github.com/pg2342-hub/golive-gate"
+                  cd evals
+                  PYTHONPATH=.. golive run golive.yml --agent agent:flag_nothing --out /tmp/bad && rc=0 || rc=$?
+                  echo "flag_nothing exit code: $rc"
+                  if [ "$rc" != "1" ]; then
+                    echo "expected a no-go (exit 1) for a monitor that flags nothing" && exit 1
+                  fi
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

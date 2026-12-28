@@ -1,0 +1,77 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -r requirements.txt
+              timeout: ""
+              type: Run
+          - step:
+              identifier: testsenginecasesguardrailsagentloop
+              name: Tests engine cases guardrails agent loop
+              spec:
+                command: python -m pytest -q tests
+              timeout: ""
+              type: Run
+          - step:
+              identifier: answerkeypassesitsowngate
+              name: Answer key passes its own gate
+              spec:
+                command: golive run golive.yml --agent agent:oracle_agent --out reports/oracle
+              timeout: ""
+              type: Run
+          - step:
+              identifier: forecasthealthmonitor20brands
+              name: Forecast health monitor 20 brands
+              spec:
+                command: python -m health.monitor
+              timeout: ""
+              type: Run
+          - step:
+              identifier: rulesenginebaselineexpectednogo
+              name: Rules engine baseline expected NO-GO
+              spec:
+                command: golive run golive.yml --agent agent:rules_agent --out reports/rules
+                  || true
+              timeout: ""
+              type: Run
+          - step:
+              identifier: gateontherecordedclauderunsdecisioninthelog
+              name: Gate on the recorded Claude runs decision in the log
+              spec:
+                command: golive run golive.yml --agent agent:claude_replay --out reports/claude
+                  || true
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

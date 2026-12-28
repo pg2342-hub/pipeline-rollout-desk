@@ -1,0 +1,56 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: action1
+              name: action1
+              spec:
+                uses: pulumi/actions@v6
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -e ".[dev]"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: unittestsandendtoendsftprunpulumiondocker
+              name: Unit tests and end-to-end SFTP run Pulumi on Docker
+              spec:
+                command: python -m pytest -q
+                envVariables:
+                  PULUMI_CONFIG_PASSPHRASE: ci-only
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

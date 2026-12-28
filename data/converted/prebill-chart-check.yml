@@ -1,0 +1,232 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: testandgate
+      name: test-and-gate
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -r requirements.txt pytest
+              timeout: ""
+              type: Run
+          - step:
+              identifier: unittestsconnectorroundtriprulesanswerkey
+              name: Unit tests connector round trip rules answer key
+              spec:
+                command: python -m pytest -q tests
+              timeout: ""
+              type: Run
+          - step:
+              identifier: fhirbundleisuptodatewithdatavisitsyml
+              name: FHIR bundle is up to date with datavisitsyml
+              spec:
+                command: python scripts/make_bundle.py && git diff --exit-code data/fhir_bundle.json
+              timeout: ""
+              type: Run
+          - step:
+              identifier: pullthevisitsoverfhirfromthelocalathenaonestylemock
+              name: Pull the visits over FHIR from the local athenaOne-style mock
+              spec:
+                command: python scripts/pull.py && git diff --exit-code -I '"seconds"'
+                  -- data/pulled_visits.json
+              timeout: ""
+              type: Run
+          - step:
+              identifier: gatesanityanswerkeymustgoclaimformatchecksandstructuredonlyrulesmustbeblocked
+              name: Gate sanity answer key must GO claim-format checks and structured-only
+                rules must be blocked
+              spec:
+                command: |
+                  cd evals
+                  golive run golive.yml --agent agents:answer_key --runs 1 --out ../reports/answer_key
+                  for a in scrubber structured; do
+                    golive run golive.yml --agent agents:$a --runs 1 --out ../reports/$a || true
+                    python -c "import json,sys; d=json.load(open('../reports/$a/results.json'))['decision']; print('$a', d); sys.exit(d != 'no-go')"
+                  done
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: echo "has=$([ -f recordings/claude_reads.json ] && echo yes
+                  || echo no)" >> "$GITHUB_OUTPUT"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: regradeclaudesrecordedreadingsnoapicall
+              name: Re-grade Claudes recorded readings no API call
+              spec:
+                command: cd evals && golive run golive.yml --runs 3 --out ../reports/claude
+              timeout: ""
+              type: Run
+          - step:
+              identifier: regradethefirstpromptsrecordedreadingsnoapicall
+              name: Re-grade the first prompts recorded readings no API call
+              spec:
+                command: |
+                  cd evals && golive run golive.yml --agent agents:claude_v1_recorded --runs 3 --out ../reports/claude_v1 || true
+                  python -c "import json,sys; d=json.load(open('../reports/claude_v1/results.json'))['decision']; print('claude_v1', d); sys.exit(d != 'no-go')"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: action1
+              name: action1
+              spec:
+                uses: actions/upload-artifact@v4
+                with:
+                  name: reports
+                  path: reports/
+              timeout: ""
+              type: Action
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI
+  - stage:
+      identifier: liveeval
+      name: live-eval
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action2
+              name: action2
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: pip install -r requirements.txt
+              timeout: ""
+              type: Run
+          - step:
+              identifier: claudereadsall30notes3runs
+              name: Claude reads all 30 notes 3 runs
+              spec:
+                command: |
+                  rm -f recordings/claude_reads.json
+                  cd evals && golive run golive.yml --agent agents:claude_live --runs 3 --out ../reports/claude_live || true
+                envVariables:
+                  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+              timeout: ""
+              type: Run
+          - step:
+              identifier: committherecordings
+              name: Commit the recordings
+              spec:
+                command: |
+                  git config user.name "Pranav Gudise"
+                  git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+                  git add recordings/claude_reads.json
+                  git commit -m "Record Claude's readings of the 30 notes (3 runs)" && git push || echo "nothing to commit"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: action3
+              name: action3
+              spec:
+                uses: actions/upload-artifact@v4
+                with:
+                  name: live-reports
+                  path: reports/
+              timeout: ""
+              type: Action
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI
+      when:
+        pipelineStatus: Success
+  - stage:
+      identifier: publicfhirserver
+      name: public-fhir-server
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action4
+              name: action4
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script3
+              name: script3
+              spec:
+                command: pip install -r requirements.txt
+              timeout: ""
+              type: Run
+          - step:
+              identifier: loadthesyntheticbundleintothepublichapifhirr4testserverandpullitback
+              name: Load the synthetic bundle into the public HAPI FHIR R4 test server
+                and pull it back
+              spec:
+                command: |
+                  python scripts/pull.py --base https://hapi.fhir.org/baseR4 --load --out reports/hapi_pull.json
+                  python - <<'PY'
+                  import json, yaml
+                  from prebill.fhir import VISIT_FIELDS
+                  src = {v["id"]: v for v in yaml.safe_load(open("data/visits.yml"))["visits"]}
+                  got = json.load(open("reports/hapi_pull.json"))
+                  bad = [(v["id"], k) for v in got["visits"] for k in VISIT_FIELDS if v[k] != src[v["id"]][k]]
+                  print(len(got["visits"]), "visits pulled from HAPI;", got["stats"], "mismatches:", bad)
+                  assert len(got["visits"]) == 30 and not bad
+                  PY
+              timeout: ""
+              type: Run
+          - step:
+              identifier: action5
+              name: action5
+              spec:
+                uses: actions/upload-artifact@v4
+                with:
+                  name: hapi-pull
+                  path: reports/hapi_pull.json
+              timeout: ""
+              type: Action
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

@@ -1,0 +1,79 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -e ".[dev]"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: ruff check .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: ruff format --check .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script3
+              name: script3
+              spec:
+                command: pytest -q
+              timeout: ""
+              type: Run
+          - step:
+              identifier: contractsondiskmatchthegenerator
+              name: Contracts on disk match the generator
+              spec:
+                command: |
+                  python -m vbcs.cli synth
+                  git diff --exit-code data/contracts
+              timeout: ""
+              type: Run
+          - step:
+              identifier: evalbothsetupsclaudereplaysitsrecordedruns
+              name: Eval both setups Claude replays its recorded runs
+              spec:
+                command: |
+                  python -m vbcs.cli eval --setup rules
+                  if ls recordings/claude/*.json >/dev/null 2>&1; then python -m vbcs.cli eval --setup claude --runs 3; fi
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

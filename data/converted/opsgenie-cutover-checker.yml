@@ -1,0 +1,115 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: replay
+      name: replay
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  cache: pip
+                  python-version: "3.13"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: action1
+              name: action1
+              spec:
+                uses: actions/setup-java@v4
+                with:
+                  distribution: temurin
+                  java-version: "21"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: action2
+              name: action2
+              spec:
+                uses: actions/setup-node@v4
+                with:
+                  node-version: "22"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: action3
+              name: action3
+              spec:
+                uses: hashicorp/setup-terraform@v3
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -r requirements.txt
+              timeout: ""
+              type: Run
+          - step:
+              identifier: publicconfigsstillconverttothecommittedcopies
+              name: Public configs still convert to the committed copies
+              spec:
+                command: |
+                  scripts/fetch_public.sh
+                  python -m occ.load_public
+                  git diff --exit-code data/public
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: pytest -q tests
+              timeout: ""
+              type: Run
+          - step:
+              identifier: portandreplayeveryorg
+              name: Port and replay every org
+              spec:
+                command: python scripts/run_all.py
+              timeout: ""
+              type: Run
+          - step:
+              identifier: terraformvalidateonthegeneratedconfig
+              name: terraform validate on the generated config
+              spec:
+                command: |
+                  for d in generated/synthetic-200/checked generated/synthetic-200/reviewed generated/service-alerting-prototype/checked; do
+                    [ -d "$d" ] || continue
+                    echo "== $d"
+                    (cd "$d" && terraform init -backend=false -input=false >/dev/null && terraform validate)
+                  done
+              timeout: ""
+              type: Run
+          - step:
+              identifier: action4
+              name: action4
+              spec:
+                uses: actions/upload-artifact@v4
+                with:
+                  name: results
+                  path: |
+                    results/
+                    generated/
+              timeout: ""
+              type: Action
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

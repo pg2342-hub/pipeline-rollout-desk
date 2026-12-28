@@ -1,0 +1,112 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: ${{ matrix.python-version }}
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -e ".[dev]"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: ruff check . && ruff format --check .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: pytest -q
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      strategy:
+        matrix:
+          exclude: null
+          python-version:
+          - "3.10"
+          - "3.12"
+      type: CI
+  - stage:
+      identifier: eval
+      name: eval
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action1
+              name: action1
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script3
+              name: script3
+              spec:
+                command: pip install -e .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: theevalmustblocktheliteralbaseline
+              name: The eval must block the literal baseline
+              spec:
+                command: |
+                  golive run evals/tickets/golive.baseline.yml --out /tmp/baseline && rc=0 || rc=$?
+                  echo "baseline exit code: $rc"
+                  if [ "$rc" != "1" ]; then echo "expected no-go (exit 1) for the baseline" && exit 1; fi
+              timeout: ""
+              type: Run
+          - step:
+              identifier: recordedliverunclaudecontentful30ticketsx3
+              name: Recorded live run Claude  Contentful 30 tickets x 3
+              spec:
+                env:
+                  PYTHONPATH: ${{ github.workspace }}
+                uses: pg2342-hub/golive-gate@58ed3c0ca0a91145e2cfcd33fcd7a570dafedd20
+                with:
+                  config: evals/tickets/golive.yml
+                  strict: "true"
+              timeout: ""
+              type: Action
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

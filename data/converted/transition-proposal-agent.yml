@@ -1,0 +1,81 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -r requirements.txt
+              timeout: ""
+              type: Run
+          - step:
+              identifier: statementsarereproduciblefromthegenerators
+              name: Statements are reproducible from the generators
+              spec:
+                command: |
+                  python scripts/make_households.py && python scripts/render_statements.py
+                  git diff --exit-code -- data/households data/eval_cases.jsonl statements
+              timeout: ""
+              type: Run
+          - step:
+              identifier: testsplannerguardstemplateparserladderbuilderrecordingpath
+              name: Tests planner guards template parser ladder builder recording
+                path
+              spec:
+                command: python -m pytest -q tests
+              timeout: ""
+              type: Run
+          - step:
+              identifier: rulesbaselineexpectednogo
+              name: Rules baseline expected NO-GO
+              spec:
+                command: |
+                  golive run golive.yml --agent agent:rules_agent --out reports/rules || true
+                  golive run ladder.yml --agent agent:ladder_rules --out reports/ladder_rules || true
+              timeout: ""
+              type: Run
+          - step:
+              identifier: gateontherecordedclauderuns
+              name: Gate on the recorded Claude runs
+              spec:
+                command: golive run golive.yml --agent agent:claude_replay --out reports/claude
+              timeout: ""
+              type: Run
+          - step:
+              identifier: gateontherecordedladderruns
+              name: Gate on the recorded ladder runs
+              spec:
+                command: golive run ladder.yml --agent agent:ladder_claude_replay
+                  --out reports/ladder_claude
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI

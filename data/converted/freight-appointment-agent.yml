@@ -1,0 +1,195 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-node@v4
+                with:
+                  cache: npm
+                  node-version: "22"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: action1
+              name: action1
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: npm ci
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: npm run typecheck
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: npm test
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script3
+              name: script3
+              spec:
+                command: cd gate && python -m unittest test_grader
+              timeout: ""
+              type: Run
+          - step:
+              identifier: golivegateagainstthescriptedstandinplumbingchecknoapikey
+              name: Go-live gate against the scripted stand-in plumbing check no API
+                key
+              spec:
+                command: |
+                  pip install "git+https://github.com/pg2342-hub/golive-gate"
+                  npm run db:init && npm run seed
+                  printf 'EVAL_TOKEN=ci-local\nMODEL_MODE=scripted\n' > .dev.vars
+                  npx wrangler dev --port 8787 > wrangler.log 2>&1 &
+                  for i in $(seq 1 60); do curl -sf localhost:8787/api/health && break; sleep 1; done
+                  cd gate && EVAL_TOKEN=ci-local golive run golive.yml --runs 1 && EVAL_TOKEN=ci-local golive run holdout.yml --runs 1 --out ../reports/holdout
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI
+  - stage:
+      identifier: release
+      name: release
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action2
+              name: action2
+              spec:
+                uses: actions/setup-node@v4
+                with:
+                  cache: npm
+                  node-version: "22"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: action3
+              name: action3
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script4
+              name: script4
+              spec:
+                command: npm ci && pip install "git+https://github.com/pg2342-hub/golive-gate"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: d1databaseschemaandseed
+              name: D1 database schema and seed
+              spec:
+                command: scripts/ci_d1.sh
+              timeout: ""
+              type: Run
+          - step:
+              identifier: evaltoken
+              name: Eval token
+              spec:
+                command: |
+                  t=$(printf '%s:eval' "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -c1-48); echo "::add-mask::$t"; echo "EVAL_TOKEN=$t" >> "$GITHUB_ENV"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: uploadthenewversionnotraffic
+              name: Upload the new version no traffic
+              spec:
+                command: scripts/release.sh upload
+              timeout: ""
+              type: Run
+          - step:
+              identifier: stage110percentheldoutgate
+              name: Stage 1 10 percent held-out gate
+              spec:
+                command: scripts/release.sh stage 10 holdout
+              timeout: ""
+              type: Run
+          - step:
+              identifier: stage250percent25threadgate
+              name: Stage 2 50 percent 25-thread gate
+              spec:
+                command: scripts/release.sh stage 50 golive
+              timeout: ""
+              type: Run
+          - step:
+              identifier: stage3100percent
+              name: Stage 3 100 percent
+              spec:
+                command: scripts/release.sh stage 100 && npx wrangler triggers deploy
+              timeout: ""
+              type: Run
+          - step:
+              identifier: action4
+              name: action4
+              spec:
+                uses: actions/upload-artifact@v4
+                with:
+                  if-no-files-found: ignore
+                  name: stage-reports
+                  path: reports
+              timeout: ""
+              type: Action
+          - step:
+              identifier: rollback
+              name: Roll back
+              spec:
+                command: scripts/release.sh rollback
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI
+      variables:
+      - name: CLOUDFLARE_ACCOUNT_ID
+        type: String
+        value: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: CLOUDFLARE_API_TOKEN
+        type: String
+        value: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      when:
+        pipelineStatus: Success

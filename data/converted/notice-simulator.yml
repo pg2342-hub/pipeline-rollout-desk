@@ -1,0 +1,76 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: ${{ matrix.python-version }}
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install -e ".[dev]"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: ruff check . && ruff format --check .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: pytest -q
+              timeout: ""
+              type: Run
+          - step:
+              identifier: replaytherecordedpanelandcheckthecommittedresultsanddemopage
+              name: Replay the recorded panel and check the committed results and
+                demo page
+              spec:
+                command: |
+                  if [ ! -s recordings/panel.jsonl ]; then
+                    echo "No recorded live run yet: run the 'Record a live run' workflow." | tee -a "$GITHUB_STEP_SUMMARY"
+                    exit 0
+                  fi
+                  noticesim run notices/*.md --out /tmp/run.json | tee -a "$GITHUB_STEP_SUMMARY"
+                  diff <(python -m json.tool /tmp/run.json) <(python -m json.tool results/run.json)
+                  python scripts/build_demo.py
+                  git diff --exit-code docs/index.html
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      strategy:
+        matrix:
+          exclude: null
+          python-version:
+          - "3.10"
+          - "3.12"
+      type: CI

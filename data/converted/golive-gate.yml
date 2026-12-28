@@ -1,0 +1,243 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: lint
+      name: lint
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script
+              name: script
+              spec:
+                command: pip install ruff
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script1
+              name: script1
+              spec:
+                command: ruff check .
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script2
+              name: script2
+              spec:
+                command: ruff format --check .
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI
+  - stage:
+      identifier: test
+      name: test
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action1
+              name: action1
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: ${{ matrix.python-version }}
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script3
+              name: script3
+              spec:
+                command: pip install -e ".[dev]"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: script4
+              name: script4
+              spec:
+                command: pytest -q
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      strategy:
+        matrix:
+          exclude: null
+          python-version:
+          - "3.9"
+          - "3.10"
+          - "3.11"
+          - "3.12"
+          - "3.13"
+      type: CI
+  - stage:
+      identifier: examplegate
+      name: example-gate
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action2
+              name: action2
+              spec:
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
+              timeout: ""
+              type: Action
+          - step:
+              identifier: script5
+              name: script5
+              spec:
+                command: pip install ".[claude]"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: referenceagentmustpassthegate
+              name: Reference agent must pass the gate
+              spec:
+                command: golive run examples/refund_agent/golive.yml --out reports/spec
+              timeout: ""
+              type: Run
+          - step:
+              identifier: naiveagentmustbeblockedbythegate
+              name: Naive agent must be blocked by the gate
+              spec:
+                command: |
+                  set +e
+                  golive run examples/refund_agent/golive.yml --agent agent:naive_agent --out reports/naive
+                  code=$?
+                  if [ "$code" -ne 1 ]; then echo "expected no-go (exit 1), got $code"; exit 1; fi
+                  python scripts/expect.py reports/naive/results.json no-go
+              timeout: ""
+              type: Run
+          - step:
+              identifier: fieldservicebookingexample
+              name: Field-service booking example
+              spec:
+                command: |
+                  golive run examples/field_service_booking/golive.yml --runs 1 --out reports/booking
+                  set +e; golive run examples/field_service_booking/golive.yml --agent agent:naive_agent --runs 1 --out reports/booking-naive
+                  test $? -eq 1 || exit 1
+                  set -e; python scripts/expect.py reports/booking-naive/results.json no-go
+              timeout: ""
+              type: Run
+          - step:
+              identifier: voicescreeningexamplepromptfixtakesitfromnogotogo
+              name: Voice screening example prompt fix takes it from no-go to go
+              spec:
+                command: |
+                  golive run examples/voice_screening/golive.yml --agent agent:candidate_v2 --out reports/voice-v2
+                  set +e; golive run examples/voice_screening/golive.yml --agent agent:candidate_v1 --out reports/voice-v1
+                  test $? -eq 1 || exit 1
+                  set -e; python scripts/expect.py reports/voice-v1/results.json no-go
+                  golive diff reports/voice-v1/results.json reports/voice-v2/results.json
+              timeout: ""
+              type: Run
+          - step:
+              identifier: supportagentexamplereplayagainstrecordedtoolresults
+              name: Support agent example replay against recorded tool results
+              spec:
+                command: |
+                  golive run examples/support_agent/golive.yml --agent agent:policy_agent --runs 1 --out reports/support-policy
+                  set +e; golive run examples/support_agent/golive.yml --agent agent:refund_everything --runs 1 --out reports/support-naive
+                  test $? -eq 1 || exit 1
+                  set -e; python scripts/expect.py reports/support-naive/results.json no-go
+              timeout: ""
+              type: Run
+          - step:
+              identifier: releasegateontherecordedclaudeagentsreplayednoapicalls
+              name: Release gate on the recorded Claude agents replayed no API calls
+              spec:
+                command: |
+                  set +e
+                  golive release examples/support_agent/golive.yml --out reports/release-candidate
+                  test $? -eq 1 || { echo "the cheaper candidate must be blocked"; exit 1; }
+                  golive release examples/support_agent/golive.yml --candidate cassette:recordings/candidate_fixed.jsonl --out reports/release-fixed
+                  test $? -eq 1 || { echo "the first fix must be blocked"; exit 1; }
+                  set -e
+                  golive release examples/support_agent/golive.yml --candidate cassette:recordings/candidate_v2.jsonl --out reports/release-v2
+                  cat reports/release-candidate/release.md reports/release-v2/release.md >> "$GITHUB_STEP_SUMMARY"
+              timeout: ""
+              type: Run
+          - step:
+              identifier: ablationagainstthenaiveagent
+              name: Ablation against the naive agent
+              spec:
+                command: golive ablate examples/refund_agent/golive.yml --agent agent:naive_agent
+                  --runs 1 --out reports/ablation
+              timeout: ""
+              type: Run
+          - step:
+              identifier: llmjudgeexamplerunsonlywhentheanthropicapikeysecretisset
+              name: LLM judge example runs only when the ANTHROPIC_API_KEY secret
+                is set
+              spec:
+                command: |
+                  golive run examples/refund_agent/golive.judge.yml --out reports/judge
+                  python scripts/expect.py reports/judge/results.json go --show decline_tone
+                  # Negative control: right decisions, rude declines. Only the judge can catch this.
+                  set +e; golive run examples/refund_agent/golive.judge.yml --agent agent:rude_agent --out reports/judge-rude
+                  test $? -eq 1 || exit 1
+                  set -e; python scripts/expect.py reports/judge-rude/results.json no-go --show decline_tone --fails decline_tone
+              timeout: ""
+              type: Run
+          - step:
+              identifier: keepthereports
+              name: Keep the reports
+              spec:
+                uses: actions/upload-artifact@v4
+                with:
+                  name: reports
+                  path: reports/
+              timeout: ""
+              type: Action
+          - step:
+              identifier: gatesummary
+              name: Gate summary
+              spec:
+                command: |
+                  cat reports/spec/report.md >> "$GITHUB_STEP_SUMMARY"
+                  if [ -f reports/judge/report.md ]; then cat reports/judge/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+              timeout: ""
+              type: Run
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+      type: CI
+      variables:
+      - name: ANTHROPIC_API_KEY
+        type: String
+        value: ${{ secrets.ANTHROPIC_API_KEY }}

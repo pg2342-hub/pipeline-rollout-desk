@@ -1,0 +1,1325 @@
+[
+ {
+  "project": "account-family-map",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "1 first"
+ },
+ {
+  "project": "alert-lookback-agent",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "algebra-step-coach",
+  "steps": 10,
+  "secrets": true,
+  "losses": [
+   {
+    "kind": "job condition",
+    "where": "deploy"
+   },
+   {
+    "kind": "job order",
+    "where": "deploy"
+   },
+   {
+    "kind": "step condition",
+    "where": "deploy: actions/checkout@v4"
+   },
+   {
+    "kind": "step condition",
+    "where": "deploy: actions/setup-node@v4"
+   },
+   {
+    "kind": "step condition",
+    "where": "deploy: Deploy the class server"
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "held"
+ },
+ {
+  "project": "attack-path-readout",
+  "steps": 7,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded live run (rule checks)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "auth-letter-desk",
+  "steps": 6,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "autopost-threshold-ramp",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "1 first"
+ },
+ {
+  "project": "bank-onboarding-kit",
+  "steps": 5,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "benefits-plan-onboarding",
+  "steps": 7,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs (must be GO)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "billing-rejection-desk",
+  "steps": 7,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "book-transition-kit",
+  "steps": 11,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "browser-repro-agent",
+  "steps": 3,
+  "secrets": false,
+  "losses": [],
+  "wave": "1 first"
+ },
+ {
+  "project": "bulk-change-review",
+  "steps": 7,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "business-file-refresh-agent",
+  "steps": 8,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "call-to-next-step",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Recorded Claude drafts, guarded (the prototype must pass the gate)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "callout-fill-agent",
+  "steps": 5,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "campaign-watchtower",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "1 first"
+ },
+ {
+  "project": "capture-onboarding-kit",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Keyword baseline (expected NO-GO)"
+   },
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs (must be GO)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "care-followthrough-review",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs (must be GO)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "cited-trial-summary",
+  "steps": 5,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Recorded Claude drafts, guarded (the prototype must pass the gate)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "clinic-voice-agent",
+  "steps": 8,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step folder",
+    "where": "test: Scheduler and Worker tests"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "closed-loop-clinic",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "converter error",
+    "where": "whole workflow"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "coding-agent-guard",
+  "steps": 5,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "coi-desk-agent",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs (must be GO)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "complaint-signal-detector",
+  "steps": 12,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "gate: Detector and backtest on the committed snapshot"
+   },
+   {
+    "kind": "step condition",
+    "where": "gate: Rules alone (reported for comparison, expected to miss free text)"
+   },
+   {
+    "kind": "step condition",
+    "where": "gate: Recorded Claude run with guardrails must pass the gate"
+   },
+   {
+    "kind": "always runs",
+    "where": "gate: Gate summary"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "covenant-headroom-monitor",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Keyword baseline (expected NO-GO)"
+   },
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "coverage-session-kit",
+  "steps": 7,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "credit-buyer-desk",
+  "steps": 5,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "deficiency-to-quote",
+  "steps": 8,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "converter error",
+    "where": "whole workflow"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "device-experience-layer",
+  "steps": 9,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step folder",
+    "where": "kit: Persona kit tests and bundle drift check"
+   },
+   {
+    "kind": "step condition",
+    "where": "python: Persona gate on the recorded runs"
+   },
+   {
+    "kind": "step condition",
+    "where": "python: Memory gate on the recorded runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "digital-mind-review",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded runs of the reviewed mind (must be GO)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "discovery-to-roadmap",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "estimate-qa-agent",
+  "steps": 7,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "evidence-tracer",
+  "steps": 15,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "gate: Go-live gate on the recorded run"
+   },
+   {
+    "kind": "step condition",
+    "where": "gate: echo \"No recorded live run yet; run the 'Record a live run' "
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "exam-paperwork-sprint",
+  "steps": 3,
+  "secrets": false,
+  "losses": [],
+  "wave": "1 first"
+ },
+ {
+  "project": "fda-predicate-finder",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "1 first"
+ },
+ {
+  "project": "feature-platform-migration-kit",
+  "steps": 7,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "first-plays-desk",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "1 first"
+ },
+ {
+  "project": "form-d-deal-desk",
+  "steps": 13,
+  "secrets": true,
+  "losses": [
+   {
+    "kind": "job condition",
+    "where": "deploy"
+   },
+   {
+    "kind": "job order",
+    "where": "deploy"
+   },
+   {
+    "kind": "step condition",
+    "where": "deploy: Backfill (manual runs only)"
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "held"
+ },
+ {
+  "project": "freight-appointment-agent",
+  "steps": 20,
+  "secrets": true,
+  "losses": [
+   {
+    "kind": "job condition",
+    "where": "release"
+   },
+   {
+    "kind": "job order",
+    "where": "release"
+   },
+   {
+    "kind": "always runs",
+    "where": "release: actions/upload-artifact@v4"
+   },
+   {
+    "kind": "runs only on failure",
+    "where": "release: Roll back"
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "held"
+ },
+ {
+  "project": "frontdesk-call-gate",
+  "steps": 9,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "gate: pg2342-hub/golive-gate@5ed50a1d8880c26624d477f53bfb77f03524bb58"
+   },
+   {
+    "kind": "step condition",
+    "where": "gate: echo \"Go-live decision on the recorded run was ${{ steps.gat"
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "fund-commentary-worker",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Template writer"
+   },
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "golive-gate",
+  "steps": 22,
+  "secrets": true,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "example-gate: LLM judge example (runs only when the ANTHROPIC_API_KEY secret is set)"
+   },
+   {
+    "kind": "always runs",
+    "where": "example-gate: Keep the reports"
+   },
+   {
+    "kind": "always runs",
+    "where": "example-gate: Gate summary"
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "held"
+ },
+ {
+  "project": "govcon-crm-migration",
+  "steps": 8,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step folder",
+    "where": "test: Rules-only import must fail the go-live gate"
+   },
+   {
+    "kind": "step condition",
+    "where": "test: Recorded Claude run is graded again and must have no critical error"
+   },
+   {
+    "kind": "step folder",
+    "where": "test: Recorded Claude run is graded again and must have no critical error"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "hoa-month-end-close",
+  "steps": 9,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "incidental-followup-agent",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "1 first"
+ },
+ {
+  "project": "interview-stall-monitor",
+  "steps": 9,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "kickoff-tracking-audit",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "1 first"
+ },
+ {
+  "project": "landing-variant-agent",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "launch-field-kit",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs (must be GO)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "launch-portfolio-tracker",
+  "steps": 9,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude notes reads (must be GO)"
+   },
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude after-hours line (must be GO)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "lease-issues-list",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Replay every recorded review and rebuild the results"
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "lender-expansion-map",
+  "steps": 5,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "margin-bridge-tieout",
+  "steps": 12,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "always runs",
+    "where": "gate: Job summary"
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "marketing-review-memory",
+  "steps": 3,
+  "secrets": false,
+  "losses": [],
+  "wave": "1 first"
+ },
+ {
+  "project": "matter-wall-connector",
+  "steps": 10,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "leak-test: Leak test on the recorded run"
+   },
+   {
+    "kind": "step condition",
+    "where": "leak-test: echo \"No recorded live run yet; run the 'Record a live run' "
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "migration-cutover-gate",
+  "steps": 11,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "gate: Go-live gate on the recorded run"
+   },
+   {
+    "kind": "step condition",
+    "where": "gate: echo \"No recorded live run yet; run the 'Record a live run' "
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "mill-cert-agent",
+  "steps": 6,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "minutes-agent",
+  "steps": 12,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "converter error",
+    "where": "whole workflow"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "notice-simulator",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "opsgenie-cutover-checker",
+  "steps": 11,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "order-intake-agent",
+  "steps": 11,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "gate: Go-live gate on the recorded run"
+   },
+   {
+    "kind": "step condition",
+    "where": "gate: echo \"No recorded live run yet; run the 'Record a live run' "
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "outbound-autosend-gate",
+  "steps": 10,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "gate: pg2342-hub/golive-gate@5ed50a1d8880c26624d477f53bfb77f03524bb58"
+   },
+   {
+    "kind": "step condition",
+    "where": "gate: echo \"Go-live decision on the recorded run was ${{ steps.gat"
+   },
+   {
+    "kind": "step condition",
+    "where": "gate: Auto-send ladder on the recorded run"
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "page-change-agent",
+  "steps": 10,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "eval: Recorded live run (Claude + Contentful), 30 tickets x 3"
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "parallel-agents-first-run",
+  "steps": 9,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "payer-portal-agent",
+  "steps": 7,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "practice-golive-kit",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "prebill-chart-check",
+  "steps": 22,
+  "secrets": true,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test-and-gate: Re-grade Claude's recorded readings (no API call)"
+   },
+   {
+    "kind": "always runs",
+    "where": "test-and-gate: actions/upload-artifact@v4"
+   },
+   {
+    "kind": "job condition",
+    "where": "live-eval"
+   },
+   {
+    "kind": "job order",
+    "where": "live-eval"
+   },
+   {
+    "kind": "always runs",
+    "where": "public-fhir-server: actions/upload-artifact@v4"
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "held"
+ },
+ {
+  "project": "prediction-value-finder",
+  "steps": 5,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "prior-auth-packet-agent",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs (must be GO)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "provider-margin-workspaces",
+  "steps": 8,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Golden answers still compute on the committed tables"
+   },
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded semantic-layer runs (report only; GO or NO-GO passes, a crash fails)"
+   },
+   {
+    "kind": "step condition",
+    "where": "test: SQL-writing baseline on the same questions (report only)"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "quarterly-review-agent",
+  "steps": 6,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "raindrop-llamaindex",
+  "steps": 4,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "recall-campaign-agent",
+  "steps": 7,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "referral-to-order-agent",
+  "steps": 7,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "restaurant-onboarding-monitor",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "rfq-to-quote-agent",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "robot-cabling-gate",
+  "steps": 13,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "robot-cell-deployment-model",
+  "steps": 7,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "routing-account-review",
+  "steps": 7,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "sales-tax-return-checks",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "scenario-coverage-map",
+  "steps": 7,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "sensor-fleet-oncall",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "shopper-funnel-investigator",
+  "steps": 5,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "signed-to-live",
+  "steps": 5,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "sold-job-permit-agent",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Template checklist baseline (expected NO-GO)"
+   },
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "sourced-memo-gate",
+  "steps": 9,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "gate: pg2342-hub/golive-gate@5ed50a1d8880c26624d477f53bfb77f03524bb58"
+   },
+   {
+    "kind": "continue on error",
+    "where": "gate: pg2342-hub/golive-gate@5ed50a1d8880c26624d477f53bfb77f03524bb58"
+   },
+   {
+    "kind": "step condition",
+    "where": "gate: echo \"Graduation decision on the recorded run was ${{ steps."
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "specialty-expansion-scorer",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Rebuild the scores from the committed data (must match)"
+   },
+   {
+    "kind": "step condition",
+    "where": "test: Recorded memo runs still pass the number guard"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "sprint-commitment-engine",
+  "steps": 5,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "stt-migration-sweep",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "submission-intake-agent",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "tariff-autonomy-console",
+  "steps": 6,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "tariff-classification-flow",
+  "steps": 6,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "tax-change-watcher",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "tax-id-desk",
+  "steps": 4,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "tokenized-fund-reconciliation",
+  "steps": 6,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "tool-recovery-agent",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "transition-proposal-agent",
+  "steps": 8,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   },
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded ladder runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "variance-commentary-gate",
+  "steps": 13,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "always runs",
+    "where": "gate: Job summary"
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "vbc-settlement-check",
+  "steps": 8,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "vendor-onboarding-kit",
+  "steps": 6,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "voice-agent-bakeoff",
+  "steps": 6,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ },
+ {
+  "project": "watchlist-hit-reviewer",
+  "steps": 11,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "gate: Go-live gate on the recorded run"
+   },
+   {
+    "kind": "step condition",
+    "where": "gate: echo \"No recorded live run yet; run the 'Record a live run' "
+   },
+   {
+    "kind": "unresolved GitHub expression",
+    "where": "converted file"
+   },
+   {
+    "kind": "GitHub-only output file",
+    "where": "converted file"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "wc-first-report-intake",
+  "steps": 6,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "weekly-cash-run",
+  "steps": 8,
+  "secrets": false,
+  "losses": [
+   {
+    "kind": "step condition",
+    "where": "test: Gate on the recorded Claude runs (decision in the log)"
+   }
+  ],
+  "wave": "3 fix first"
+ },
+ {
+  "project": "workflow-estate-audit",
+  "steps": 6,
+  "secrets": false,
+  "losses": [],
+  "wave": "2 clean"
+ }
+]
