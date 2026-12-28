@@ -1,5 +1,9 @@
 name: Move projects
+# Merging a wave into main is the approval. Nothing else starts one by itself.
 on:
+  push:
+    branches: [main]
+    paths: [waves/next/wave.json]
   workflow_dispatch:
     inputs:
       projects:
@@ -19,7 +23,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m rollout.move $PROJECTS
         env:
-          PROJECTS: ${{ inputs.projects }}
+          PROJECTS: ${{ inputs.projects || '--approved' }}
           HARNESS_API_KEY: ${{ secrets.HARNESS_API_KEY }}
       - uses: actions/upload-artifact@v4
         if: always()

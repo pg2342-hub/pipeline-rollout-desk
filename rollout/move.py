@@ -1,4 +1,8 @@
-"""Put converted pipelines on Harness and run them: python -m rollout.move <project> ..."""
+"""Put pipelines on Harness and run them.
+
+python -m rollout.move <project> ...   the converter's pipelines
+python -m rollout.move --approved      the wave in waves/next, with its repairs
+"""
 
 import json
 import pathlib
@@ -68,14 +72,23 @@ def summary(project, run_id, run, fix_actions):
     }
 
 
+def pipeline_text(project):
+    """The repaired pipeline when the approved wave has one, else the converter's."""
+    repaired = ROOT / f"waves/next/pipelines/{project}.yml"
+    if repaired.exists():
+        return repaired.read_text()
+    return (ROOT / f"data/converted/{project}.yml").read_text()
+
+
 def main(projects):
+    if projects == ["--approved"]:
+        projects = json.loads((ROOT / "waves/next/wave.json").read_text())["projects"]
     fix_actions = "--as-converted" not in projects
     projects = [p for p in projects if not p.startswith("--")]
     harness = Harness()
     results, waiting = [], {}
     for project in projects:
-        converted = (ROOT / f"data/converted/{project}.yml").read_text()
-        text = adapt(project, converted, harness.scope, fix_actions)
+        text = adapt(project, pipeline_text(project), harness.scope, fix_actions)
         name = re.sub(r"\W", "_", project)
         try:
             harness.save_pipeline(name, text)
