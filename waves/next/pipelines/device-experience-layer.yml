@@ -1,0 +1,98 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: kit
+      name: kit
+      type: CI
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              type: Action
+              spec:
+                uses: actions/setup-node@v3
+                with:
+                  node-version: "22"
+          - step:
+              identifier: personakittestsandbundledriftcheck
+              name: Persona kit tests and bundle drift check
+              type: Run
+              spec:
+                shell: Bash
+                command: |
+                  cd toolkit
+                  npm ci
+                  npm test
+                  npm run bundles:check
+                  npx tsc -p tsconfig.editor.json
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+  - stage:
+      identifier: python
+      name: python
+      type: CI
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action1
+              name: action1
+              type: Action
+              spec:
+                uses: actions/setup-python@v4
+                with:
+                  python-version: "3.12"
+          - step:
+              identifier: script
+              name: script
+              type: Run
+              spec:
+                shell: Bash
+                command: pip install -r requirements.txt
+          - step:
+              identifier: tests
+              name: Tests
+              type: Run
+              spec:
+                shell: Bash
+                command: python -m pytest -q tests
+          - step:
+              identifier: personagateontherecordedruns
+              name: Persona gate on the recorded runs
+              type: Run
+              spec:
+                shell: Bash
+                command: |
+                  if [ ! -f runs/persona/layer/run3.jsonl ]; then echo "runs/persona/layer/run3.jsonl is missing, skipping"; exit 0; fi
+                  golive run golive_persona.yml --agent agents:layer_replay --out reports/persona/layer
+          - step:
+              identifier: memorygateontherecordedruns
+              name: Memory gate on the recorded runs
+              type: Run
+              spec:
+                shell: Bash
+                command: |
+                  if [ ! -f runs/memory/encoder/run3.jsonl ]; then echo "runs/memory/encoder/run3.jsonl is missing, skipping"; exit 0; fi
+                  golive run golive_memory.yml --agent agents:memory_replay --out reports/memory/encoder
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud

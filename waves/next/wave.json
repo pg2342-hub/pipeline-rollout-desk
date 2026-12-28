@@ -1,0 +1,15 @@
+{
+ "projects": [
+  "alert-lookback-agent",
+  "auth-letter-desk",
+  "clinic-voice-agent",
+  "closed-loop-clinic",
+  "coding-agent-guard",
+  "complaint-signal-detector",
+  "device-experience-layer",
+  "margin-bridge-tieout",
+  "notice-simulator",
+  "vendor-onboarding-kit"
+ ],
+ "reason": "Seven of these were damaged by the converter, and they cover lost file conditions, folders, version matrices, always-run summaries and a Postgres service. Three are clean and only needed older setup actions. No test or check step is left out, but closed-loop-clinic drops the npm download cache, summaries print to the step log, and in complaint-signal-detector, margin-bridge-tieout and device-experience-layer the second job now waits for the first to pass. All ten pipelines passed the checker but none has run on Harness yet, and closed-loop-clinic is the most likely to fail because its database setup is new."
+}

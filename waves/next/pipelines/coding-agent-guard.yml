@@ -1,0 +1,53 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      type: CI
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              type: Action
+              spec:
+                uses: actions/setup-python@v4
+                with:
+                  python-version: "3.12"
+          - step:
+              identifier: script
+              name: script
+              type: Run
+              spec:
+                shell: Bash
+                command: pip install pytest ruff
+          - step:
+              identifier: script1
+              name: script1
+              type: Run
+              spec:
+                shell: Bash
+                command: ruff check .
+          - step:
+              identifier: script2
+              name: script2
+              type: Run
+              spec:
+                shell: Bash
+                command: pytest -q
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud

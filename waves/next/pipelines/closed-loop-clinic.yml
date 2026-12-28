@@ -1,0 +1,91 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      type: CI
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: postgres
+              name: postgres
+              type: Background
+              spec:
+                image: postgres:16
+                envVariables:
+                  POSTGRES_PASSWORD: postgres
+                portBindings:
+                  "5432": "5432"
+          - step:
+              identifier: waitforpostgres
+              name: Wait for postgres
+              type: Run
+              spec:
+                shell: Bash
+                command: |
+                  for i in $(seq 1 30); do
+                    if docker run --rm --network host postgres:16 pg_isready -h localhost -p 5432 -U postgres; then exit 0; fi
+                    sleep 5
+                  done
+                  echo "postgres did not become ready"
+                  exit 1
+          - step:
+              identifier: action
+              name: action
+              type: Action
+              spec:
+                uses: actions/setup-node@v3
+                with:
+                  node-version: "22"
+          - step:
+              identifier: script
+              name: script
+              type: Run
+              spec:
+                shell: Bash
+                command: npm ci
+                envVariables:
+                  TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+          - step:
+              identifier: script1
+              name: script1
+              type: Run
+              spec:
+                shell: Bash
+                command: npm run typecheck
+                envVariables:
+                  TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+          - step:
+              identifier: script2
+              name: script2
+              type: Run
+              spec:
+                shell: Bash
+                command: npm test
+                envVariables:
+                  TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+          - step:
+              identifier: script3
+              name: script3
+              type: Run
+              spec:
+                shell: Bash
+                command: npx tsx scripts/run-briefs.ts check
+                envVariables:
+                  TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud

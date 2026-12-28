@@ -1,0 +1,125 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      type: CI
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              type: Action
+              spec:
+                uses: actions/setup-python@v4
+                with:
+                  python-version: "3.12"
+          - step:
+              identifier: script
+              name: script
+              type: Run
+              spec:
+                shell: Bash
+                command: pip install -e ".[dev]"
+          - step:
+              identifier: script1
+              name: script1
+              type: Run
+              spec:
+                shell: Bash
+                command: ruff check . && ruff format --check .
+          - step:
+              identifier: script2
+              name: script2
+              type: Run
+              spec:
+                shell: Bash
+                command: pytest -q
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
+  - stage:
+      identifier: gate
+      name: gate
+      type: CI
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action1
+              name: action1
+              type: Action
+              spec:
+                uses: actions/setup-python@v4
+                with:
+                  python-version: "3.12"
+          - step:
+              identifier: script3
+              name: script3
+              type: Run
+              spec:
+                shell: Bash
+                command: pip install -e .
+          - step:
+              identifier: detectorandbacktestonthecommittedsnapshot
+              name: Detector and backtest on the committed snapshot
+              type: Run
+              spec:
+                shell: Bash
+                command: |
+                  if [ ! -f data/series.json ]; then echo "data/series.json is missing, skipping"; exit 0; fi
+                  csd detect && csd backtest
+          - step:
+              identifier: rulesalonereportedforcomparisonexpectedtomissfreetext
+              name: Rules alone reported for comparison expected to miss free text
+              type: Run
+              spec:
+                shell: Bash
+                command: |
+                  if [ ! -f eval/cases.json ]; then echo "eval/cases.json is missing, skipping"; exit 0; fi
+                  golive run eval/golive.yml --agent agent:rules_agent --out reports/rules || true
+          - step:
+              identifier: recordedclauderunwithguardrailsmustpassthegate
+              name: Recorded Claude run with guardrails must pass the gate
+              type: Run
+              spec:
+                shell: Bash
+                command: |
+                  if [ ! -f data/llm_eval_tags.json ]; then echo "data/llm_eval_tags.json is missing, skipping"; exit 0; fi
+                  golive run eval/golive.yml --agent agent:hybrid_recorded --out reports/hybrid
+          - step:
+              identifier: gatesummary
+              name: Gate summary
+              type: Run
+              when:
+                stageStatus: All
+              spec:
+                shell: Bash
+                envVariables:
+                  GITHUB_STEP_SUMMARY: /tmp/step_summary.md
+                command: |
+                  touch "$GITHUB_STEP_SUMMARY"
+                  for r in rules hybrid; do
+                    if [ -f reports/$r/report.md ]; then cat reports/$r/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+                  done
+                  cat "$GITHUB_STEP_SUMMARY"
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
