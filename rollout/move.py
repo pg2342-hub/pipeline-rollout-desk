@@ -12,10 +12,13 @@ from rollout.harness import Harness, HarnessError
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OWNER = "https://github.com/pg2342-hub"
+# Harness's GitHub Action step stops at node16, so actions built for node20 fail there.
+# These are the last releases of the same actions that still run on node16.
+NODE16 = {"actions/setup-python@v5": "actions/setup-python@v4"}
 DONE = {"Success", "Failed", "Errored", "Aborted", "Expired", "IgnoreFailed"}
 
 
-def adapt(project, converted_text, scope):
+def adapt(project, converted_text, scope, fix_actions=True):
     """Name the pipeline and clone the public repo with plain git.
 
     The converter expects a GitHub connector. These repos are public, so the
@@ -38,17 +41,23 @@ def adapt(project, converted_text, scope):
                 "type": "Run",
                 "spec": {
                     "shell": "Bash",
-                    "command": f"git clone --depth 1 {OWNER}/{project}.git .",
+                    "command": f"git clone -q --depth 1 {OWNER}/{project}.git .",
                 },
             }
+            for entry in spec["execution"]["steps"]:
+                step = entry.get("step", {})
+                if step.get("type") == "Action" and fix_actions:
+                    uses = step["spec"]["uses"]
+                    step["spec"]["uses"] = NODE16.get(uses, uses)
             spec["execution"]["steps"].insert(0, {"step": clone})
     return yaml.safe_dump(data, sort_keys=False)
 
 
-def summary(project, run_id, run):
+def summary(project, run_id, run, fix_actions):
     start, end = run.get("startTs"), run.get("endTs")
     return {
         "project": project,
+        "as_converted": not fix_actions,
         "run": run_id,
         "status": run["status"],
         "seconds": round((end - start) / 1000) if start and end else None,
@@ -58,11 +67,13 @@ def summary(project, run_id, run):
 
 
 def main(projects):
+    fix_actions = "--as-converted" not in projects
+    projects = [p for p in projects if not p.startswith("--")]
     harness = Harness()
     results, waiting = [], {}
     for project in projects:
         converted = (ROOT / f"data/converted/{project}.yml").read_text()
-        text = adapt(project, converted, harness.scope)
+        text = adapt(project, converted, harness.scope, fix_actions)
         name = re.sub(r"\W", "_", project)
         try:
             harness.save_pipeline(name, text)
@@ -77,7 +88,7 @@ def main(projects):
         for project, run_id in list(waiting.items()):
             run = harness.execution(run_id)
             if run["status"] in DONE:
-                results.append(summary(project, run_id, run))
+                results.append(summary(project, run_id, run, fix_actions))
                 del waiting[project]
     results += [
         {"project": p, "run": r, "status": "Still running", "error": None}
