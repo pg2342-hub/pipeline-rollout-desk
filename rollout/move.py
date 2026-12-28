@@ -82,7 +82,7 @@ def main(projects):
             results.append(
                 {"project": project, "status": "Refused", "error": str(error)}
             )
-    deadline = time.time() + 1200
+    deadline = time.time() + 1380
     while waiting and time.time() < deadline:
         time.sleep(5)
         for project, run_id in list(waiting.items()):

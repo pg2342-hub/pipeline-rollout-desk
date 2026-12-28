@@ -1,0 +1,32 @@
+import pathlib
+
+import yaml
+
+from rollout.move import adapt
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCOPE = {"orgIdentifier": "default", "projectIdentifier": "demo"}
+
+
+def steps(project, **kwargs):
+    text = (ROOT / f"data/converted/{project}.yml").read_text()
+    pipeline = yaml.safe_load(adapt(project, text, SCOPE, **kwargs))["pipeline"]
+    stage = pipeline["stages"][0]["stage"]
+    return pipeline, stage, [s["step"] for s in stage["spec"]["execution"]["steps"]]
+
+
+def test_clones_the_public_repo_without_a_connector():
+    pipeline, stage, found = steps("kickoff-tracking-audit")
+    assert pipeline["identifier"] == "kickoff_tracking_audit"
+    assert pipeline["projectIdentifier"] == "demo"
+    assert "properties" not in pipeline
+    assert stage["spec"]["cloneCodebase"] is False
+    assert "pg2342-hub/kickoff-tracking-audit.git" in found[0]["spec"]["command"]
+
+
+def test_only_the_action_version_changes():
+    _, _, fixed = steps("kickoff-tracking-audit")
+    _, _, raw = steps("kickoff-tracking-audit", fix_actions=False)
+    assert raw[1]["spec"].pop("uses") == "actions/setup-python@v5"
+    assert fixed[1]["spec"].pop("uses") == "actions/setup-python@v4"
+    assert raw == fixed
