@@ -30,3 +30,20 @@ def test_only_the_action_version_changes():
     assert raw[1]["spec"].pop("uses") == "actions/setup-python@v5"
     assert fixed[1]["spec"].pop("uses") == "actions/setup-python@v4"
     assert raw == fixed
+
+
+def test_second_language_is_put_on_the_path():
+    text = (ROOT / "waves/next/pipelines/clinic-voice-agent.yml").read_text()
+    pipeline = yaml.safe_load(adapt("clinic-voice-agent", text, SCOPE))["pipeline"]
+    found = pipeline["stages"][0]["stage"]["spec"]["execution"]["steps"]
+    command = {s["step"]["name"]: s["step"]["spec"].get("command") for s in found}
+    assert "PATH" not in command["Scheduler and Worker tests"]
+    assert command["script2"].startswith(
+        'export PATH="$(ls -d /opt/hostedtoolcache/Python/3.12*/x64/bin'
+    )
+    assert command["script2"].endswith("pytest -q")
+
+
+def test_one_language_needs_no_path_change():
+    _, _, found = steps("kickoff-tracking-audit")
+    assert not any("PATH" in str(s["spec"].get("command")) for s in found)

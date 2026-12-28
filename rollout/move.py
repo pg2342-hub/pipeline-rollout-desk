@@ -21,6 +21,10 @@ OWNER = "https://github.com/pg2342-hub"
 # Node20 needs the CI_GHA_USE_NEKTOS_V2 flag, which Harness Support turns on.
 # Until then, use the last releases that still run on node16.
 NODE16 = {"actions/setup-python@v5": "actions/setup-python@v4"}
+# When a stage sets up two languages, Harness kept only the first one on PATH
+# (seen on clinic-voice-agent, where Python fell back to the machine's 3.10).
+# Each later one is put on PATH by hand, from the folder the setup action uses.
+TOOLS = {"setup-python": ("Python", "python"), "setup-node": ("node", "node")}
 DONE = {"Success", "Failed", "Errored", "Aborted", "Expired", "IgnoreFailed"}
 
 
@@ -55,8 +59,29 @@ def adapt(project, converted_text, scope, fix_actions=True):
                 if step.get("type") == "Action" and fix_actions:
                     uses = step["spec"]["uses"]
                     step["spec"]["uses"] = NODE16.get(uses, uses)
+            if fix_actions:
+                second_setups(spec["execution"]["steps"])
             spec["execution"]["steps"].insert(0, {"step": clone})
     return yaml.safe_dump(data, sort_keys=False)
+
+
+def second_setups(steps):
+    """Put the second and later languages of a stage on PATH, step by step."""
+    seen, prefix = 0, ""
+    for entry in steps:
+        step = entry.get("step", {})
+        if step.get("type") == "Action":
+            tool = re.match(r"actions/(setup-\w+)@", step["spec"]["uses"])
+            if not tool or tool[1] not in TOOLS:
+                continue
+            seen += 1
+            if seen > 1:
+                folder, option = TOOLS[tool[1]]
+                version = str(step["spec"]["with"][f"{option}-version"])
+                found = f"/opt/hostedtoolcache/{folder}/{version}*/x64/bin"
+                prefix += f'export PATH="$(ls -d {found} | tail -1):$PATH"\n'
+        elif step.get("type") == "Run" and prefix:
+            step["spec"]["command"] = prefix + step["spec"]["command"]
 
 
 def summary(project, run_id, run, fix_actions):

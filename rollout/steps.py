@@ -75,7 +75,11 @@ def main(run_ids):
     for run_id in run_ids:
         for step in steps(harness, run_id):
             print(step["status"], step["type"], step["name"], step["error"] or "")
-            if step["type"] not in ("Run", "Action") or step["name"] == "clone repo":
+            # An Action step's log ends with its environment, so only a failure prints.
+            quiet = step["type"] == "Action" and step["status"] != "Failed"
+            if step["type"] not in ("Run", "Action") or quiet:
+                continue
+            if step["name"] == "clone repo":
                 continue
             # The end of the log is enough to read an error or a test count.
             size = 2500 if step["status"] == "Failed" else 300

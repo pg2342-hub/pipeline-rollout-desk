@@ -168,5 +168,95 @@
   "seconds": 457,
   "error": null,
   "tests": 14
+ },
+ {
+  "project": "auth-letter-desk",
+  "as_converted": false,
+  "run": "4PSI_sTERhGmlRHY62ZIdw",
+  "status": "Success",
+  "seconds": 109,
+  "error": null,
+  "tests": 12
+ },
+ {
+  "project": "closed-loop-clinic",
+  "as_converted": false,
+  "run": "GA1BK_mrTTWKHxTuPrStHQ",
+  "status": "Success",
+  "seconds": 219,
+  "error": null,
+  "tests": 31
+ },
+ {
+  "project": "alert-lookback-agent",
+  "as_converted": false,
+  "run": "a4Q8grSKRSyzVigelM4GhA",
+  "status": "Success",
+  "seconds": 284,
+  "error": null,
+  "tests": 10
+ },
+ {
+  "project": "clinic-voice-agent",
+  "as_converted": false,
+  "run": "Yx2cvIUjQBqkuF-4MO7SMw",
+  "status": "Failed",
+  "seconds": 389,
+  "error": "1 error occurred:\n\t* exit status 1\n\n",
+  "tests": 15
+ },
+ {
+  "project": "complaint-signal-detector",
+  "as_converted": false,
+  "run": "H9bK-un-T7GnuDNZVCin4w",
+  "status": "Success",
+  "seconds": 422,
+  "error": null,
+  "tests": 24
+ },
+ {
+  "project": "device-experience-layer",
+  "as_converted": false,
+  "run": "g9UOOqOsSYWHYZKzo2IzMA",
+  "status": "Success",
+  "seconds": 514,
+  "error": null,
+  "tests": 24
+ },
+ {
+  "project": "coding-agent-guard",
+  "as_converted": false,
+  "run": "obl876pSSAWssbfXokHcvQ",
+  "status": "Success",
+  "seconds": 528,
+  "error": null,
+  "tests": 137
+ },
+ {
+  "project": "vendor-onboarding-kit",
+  "as_converted": false,
+  "run": "T95W2pCUSpKbW915NhOw3w",
+  "status": "Failed",
+  "seconds": 701,
+  "error": "1 error occurred:\n\t* exit status 1\n\n",
+  "tests": 12
+ },
+ {
+  "project": "margin-bridge-tieout",
+  "as_converted": false,
+  "run": "skAgHUktTZOziFZTqmKLQg",
+  "status": "Success",
+  "seconds": 722,
+  "error": null,
+  "tests": 36
+ },
+ {
+  "project": "notice-simulator",
+  "as_converted": false,
+  "run": "W8cX7RxwTIGk5x1m0Sd7dw",
+  "status": "Success",
+  "seconds": 815,
+  "error": null,
+  "tests": 20
  }
 ]
