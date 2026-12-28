@@ -65,7 +65,8 @@ def count_tests(text):
     text = re.sub(r"\x1b\[[0-9;]*m", "", text)
     pytest = re.findall(r"(?:^|\s)(\d+) passed.* in [\d.]+s", text)
     unittest = re.findall(r"^Ran (\d+) tests? in", text, re.MULTILINE)
-    return sum(int(n) for n in pytest + unittest)
+    node = re.findall(r"^\S+ pass (\d+)$", text, re.MULTILINE)
+    return sum(int(n) for n in pytest + unittest + node)
 
 
 def main(run_ids):

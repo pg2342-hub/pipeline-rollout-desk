@@ -6,6 +6,7 @@ def test_counts_pytest_and_unittest_output():
     assert count_tests("..........  [100%]\n10 passed in 0.04s\n") == 10
     assert count_tests("\x1b[32m=== 5 passed, 1 warning in 20.5s ===\x1b[0m") == 5
     assert count_tests("Ran 18 tests in 0.001s\n\nOK\n") == 18
+    assert count_tests("# tests 15\n# pass 15\n# fail 0\n") == 15
     assert count_tests("checks passed\n") == 0
 
 
