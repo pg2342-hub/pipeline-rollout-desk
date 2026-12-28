@@ -216,7 +216,14 @@ def update_tool(desk):
     }
     action = {
         "type": "object",
-        "properties": {"who": text, "action": text, "by": text},
+        "properties": {
+            "who": text,
+            "action": text,
+            "by": {
+                "type": "string",
+                "description": "a date, or an event in lower case",
+            },
+        },
         "required": ["who", "action", "by"],
         "additionalProperties": False,
     }
@@ -271,11 +278,13 @@ def render(update, wave, today):
         "",
     ]
     for r in update["risks"]:
-        runs = f" (runs {', '.join(r['runs'])})" if r["runs"] else ""
+        shown = ", ".join(r["runs"][:2])
+        more = f" and {len(r['runs']) - 2} more" if len(r["runs"]) > 2 else ""
+        runs = f" (run {shown}{more})" if r["runs"] else ""
         lines.append(f"- {r['risk']} {r['cause']}{runs}")
     lines += ["", "## Who acts next", ""]
     lines += [
-        f"- {a['who']}, by {a['by']}: {a['action']}" for a in update["next_actions"]
+        f"- {a['who']} ({a['by']}): {a['action']}" for a in update["next_actions"]
     ]
     lines += ["", "## Next wave, waiting for approval", "", wave["reason"], ""]
     lines += [f"- {p}" for p in wave["projects"]]
