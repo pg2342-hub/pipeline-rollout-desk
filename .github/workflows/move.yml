@@ -1,0 +1,28 @@
+name: Move projects
+on:
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: Project names separated by spaces
+        required: true
+permissions:
+  contents: read
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m rollout.move $PROJECTS
+        env:
+          PROJECTS: ${{ inputs.projects }}
+          HARNESS_API_KEY: ${{ secrets.HARNESS_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runs
+          path: data/runs.json
