@@ -2,3 +2,5 @@ pyyaml
 pytest
 ruff
 requests==2.32.3
+anthropic[mcp]
+mcp
