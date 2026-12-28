@@ -81,8 +81,10 @@ def funnel(steps):
     top = steps[0][1]
     row, left, width = 46, 250, 520
     out = [
-        f'<svg viewBox="0 0 860 {row * len(steps) + 8}" role="img" '
-        f'aria-label="{esc(", ".join(f"{n}: {v}" for n, v, _ in steps))}">'
+        (
+            f'<svg viewBox="0 0 860 {row * len(steps) + 8}" role="img" '
+            f'aria-label="{esc(", ".join(f"{n}: {v}" for n, v, _ in steps))}">'
+        )
     ]
     for i, (name, value, note) in enumerate(steps):
         y = i * row + 6
