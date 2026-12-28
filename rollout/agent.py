@@ -45,7 +45,8 @@ last run on Harness passed. Used means a passing run was started by something ot
 than this rollout. Say plainly when projects are live and unused.
 
 Facts about this account that the documents do not make obvious: the GitHub Action \
-step runs actions built for node16 and older, so setup-python@v5 becomes \
+step runs actions built for node16 and older until Harness Support turns on the \
+CI_GHA_USE_NEKTOS_V2 flag, which has not happened here, so setup-python@v5 becomes \
 setup-python@v4, setup-node@v4 becomes setup-node@v3 and upload-artifact has no \
 working version, which means that step is left out and named in your reason. Matrix \
 values are written <+matrix.name>, with the axes under the stage's strategy. The \

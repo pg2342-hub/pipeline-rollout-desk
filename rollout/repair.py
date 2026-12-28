@@ -35,7 +35,9 @@ def problems(workflow_text, pipeline_text):
         return [f"not a readable pipeline: {error}"]
     found = []
     if NODE20.search(pipeline_text):
-        found.append("uses an action built for node20, which Harness cannot run")
+        found.append(
+            "uses an action built for node20, which this account cannot run yet"
+        )
     if "${{" in pipeline_text:
         found.append("still holds a GitHub expression")
     if "secrets." in pipeline_text:

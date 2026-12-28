@@ -13,8 +13,9 @@ from rollout.steps import tests_run
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OWNER = "https://github.com/pg2342-hub"
-# Harness's GitHub Action step stops at node16, so actions built for node20 fail there.
-# These are the last releases of the same actions that still run on node16.
+# On a new account the GitHub Action step runs actions built for node16 and older.
+# Node20 needs the CI_GHA_USE_NEKTOS_V2 flag, which Harness Support turns on.
+# Until then, use the last releases that still run on node16.
 NODE16 = {"actions/setup-python@v5": "actions/setup-python@v4"}
 DONE = {"Success", "Failed", "Errored", "Aborted", "Expired", "IgnoreFailed"}
 
