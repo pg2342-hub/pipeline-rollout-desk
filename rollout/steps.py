@@ -1,6 +1,7 @@
 """Show the steps and failing logs of a Harness run: python -m rollout.steps <run id> ..."""
 
 import json
+import re
 import sys
 
 import requests
@@ -47,6 +48,24 @@ def log(harness, key):
         return f"log not available: {reply.status_code}"
     lines = [json.loads(x) for x in reply.text.splitlines() if x.startswith("{")]
     return "".join(x.get("out", "").rstrip("\n") + "\n" for x in lines)
+
+
+def tests_run(harness, run_id):
+    """Add up the test counts the test steps printed."""
+    total = 0
+    for step in steps(harness, run_id):
+        if step["type"] != "Run":
+            continue
+        for key in filter(None, step["log_keys"]):
+            total += count_tests(log(harness, key))
+    return total
+
+
+def count_tests(text):
+    text = re.sub(r"\x1b\[[0-9;]*m", "", text)
+    pytest = re.findall(r"(?:^|\s)(\d+) passed.* in [\d.]+s", text)
+    unittest = re.findall(r"^Ran (\d+) tests? in", text, re.M)
+    return sum(int(n) for n in pytest + unittest)
 
 
 def main(run_ids):

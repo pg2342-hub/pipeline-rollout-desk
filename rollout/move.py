@@ -9,6 +9,7 @@ import time
 import yaml
 
 from rollout.harness import Harness, HarnessError
+from rollout.steps import tests_run
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OWNER = "https://github.com/pg2342-hub"
@@ -88,7 +89,9 @@ def main(projects):
         for project, run_id in list(waiting.items()):
             run = harness.execution(run_id)
             if run["status"] in DONE:
-                results.append(summary(project, run_id, run, fix_actions))
+                row = summary(project, run_id, run, fix_actions)
+                row["tests"] = tests_run(harness, run_id)
+                results.append(row)
                 del waiting[project]
     results += [
         {"project": p, "run": r, "status": "Still running", "error": None}
