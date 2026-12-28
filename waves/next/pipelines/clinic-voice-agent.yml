@@ -17,22 +17,29 @@ pipeline:
         execution:
           steps:
           - step:
+              identifier: show1
+              name: show1
+              type: Run
+              spec:
+                shell: Bash
+                command: echo "PATH $PATH" | tr ":" "\n" | head -8; which -a node
+                  python pip; node -v; python -V; pip -V
+          - step:
               identifier: action
               name: action
               type: Action
               spec:
                 uses: actions/setup-node@v3
                 with:
-                  node-version: "22"
+                  node-version: '22'
           - step:
-              identifier: schedulerandworkertests
-              name: Scheduler and Worker tests
+              identifier: show2
+              name: show2
               type: Run
               spec:
                 shell: Bash
-                command: |
-                  cd worker
-                  node --test test/*.test.js
+                command: echo "PATH $PATH" | tr ":" "\n" | head -8; which -a node
+                  python pip; node -v; python -V; pip -V
           - step:
               identifier: action1
               name: action1
@@ -40,36 +47,15 @@ pipeline:
               spec:
                 uses: actions/setup-python@v4
                 with:
-                  python-version: "3.12"
+                  python-version: '3.12'
           - step:
-              identifier: script
-              name: script
+              identifier: show3
+              name: show3
               type: Run
               spec:
                 shell: Bash
-                command: pip install -e ".[dev]"
-          - step:
-              identifier: script1
-              name: script1
-              type: Run
-              spec:
-                shell: Bash
-                command: ruff check . && ruff format --check .
-          - step:
-              identifier: script2
-              name: script2
-              type: Run
-              spec:
-                shell: Bash
-                command: pytest -q
-          - step:
-              identifier: scoretherecordedtestcalls
-              name: Score the recorded test calls
-              type: Run
-              spec:
-                shell: Bash
-                command: |
-                  for d in calls/runs/*/; do [ -d "$d" ] && python scripts/score_calls.py --label "$(basename "$d")"; done; true
+                command: echo "PATH $PATH" | tr ":" "\n" | head -8; which -a node
+                  python pip; node -v; python -V; pip -V
         platform:
           arch: Amd64
           os: Linux

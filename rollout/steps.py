@@ -78,10 +78,10 @@ def main(run_ids):
             if step["type"] not in ("Run", "Action") or step["name"] == "clone repo":
                 continue
             # The end of the log is enough to read an error or a test count.
-            size = 2500 if step["status"] == "Failed" else 300
+            size = 2500 if step["type"] == "Run" else 0
             for key in step["log_keys"]:
                 text = log(harness, key) if key else "no log key"
-                print(text.replace(harness.account, "<account>")[-size:])
+                print(text.replace(harness.account, "<account>")[-size:] if size else "")
 
 
 if __name__ == "__main__":
