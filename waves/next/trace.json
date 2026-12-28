@@ -1,0 +1,584 @@
+{
+ "calls": [
+  {
+   "tool": "rollout_state",
+   "input": {}
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "complaint-signal-detector"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "clinic-voice-agent"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "closed-loop-clinic"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "interview-stall-monitor"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "alert-lookback-agent"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "margin-bridge-tieout"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "auth-letter-desk"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "coding-agent-guard"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "tax-id-desk"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "bank-onboarding-kit"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "account-family-map"
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "project",
+    "size": 50
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "execution",
+    "org_id": "default",
+    "project_id": "default_project",
+    "size": 50
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "pipeline",
+    "org_id": "default",
+    "project_id": "default_project",
+    "size": 50
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "trigger",
+    "org_id": "default",
+    "project_id": "default_project",
+    "filters": {
+     "pipeline_id": "account_family_map"
+    }
+   }
+  },
+  {
+   "tool": "harness_diagnose",
+   "input": {
+    "org_id": "default",
+    "project_id": "default_project",
+    "options": {
+     "execution_id": "5_KJ6mrGQz2qZkurD3wZTg",
+     "include_logs": true,
+     "include_yaml": true,
+     "log_snippet_lines": 60
+    }
+   }
+  },
+  {
+   "tool": "harness_diagnose",
+   "input": {
+    "org_id": "default",
+    "project_id": "default_project",
+    "options": {
+     "execution_id": "GdKaXlM9RkGOXiP8HI09Rw",
+     "include_logs": true,
+     "log_snippet_lines": 60
+    }
+   }
+  },
+  {
+   "tool": "harness_get",
+   "input": {
+    "resource_type": "pipeline",
+    "resource_id": "fda_predicate_finder",
+    "org_id": "default",
+    "project_id": "default_project"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "payer-portal-agent"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "notice-simulator"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "minutes-agent"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "sourced-memo-gate"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "device-experience-layer"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "vendor-onboarding-kit"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "vbc-settlement-check"
+   }
+  },
+  {
+   "tool": "project_files",
+   "input": {
+    "project": "coi-desk-agent"
+   }
+  },
+  {
+   "tool": "harness_diagnose",
+   "input": {
+    "org_id": "default",
+    "project_id": "default_project",
+    "options": {
+     "execution_id": "vPZihNM-RAOXTp75f8Q9aQ",
+     "include_logs": true,
+     "log_snippet_lines": 3
+    }
+   }
+  },
+  {
+   "tool": "harness_diagnose",
+   "input": {
+    "org_id": "default",
+    "project_id": "default_project",
+    "options": {
+     "execution_id": "mEg5NVpKS_O9lOwfZajcZA",
+     "include_logs": true,
+     "log_snippet_lines": 3
+    }
+   }
+  },
+  {
+   "tool": "harness_diagnose",
+   "input": {
+    "org_id": "default",
+    "project_id": "default_project",
+    "options": {
+     "execution_id": "4qjTPDR4QUyh4fpzxd3F2Q",
+     "include_logs": true,
+     "log_snippet_lines": 3
+    }
+   }
+  },
+  {
+   "tool": "harness_diagnose",
+   "input": {
+    "org_id": "default",
+    "project_id": "default_project",
+    "options": {
+     "execution_id": "8rR1ml3sS1iMp2zCqDHkbA",
+     "include_logs": true,
+     "log_snippet_lines": 3
+    }
+   }
+  },
+  {
+   "tool": "harness_diagnose",
+   "input": {
+    "org_id": "default",
+    "project_id": "default_project",
+    "options": {
+     "execution_id": "vNTeVLzsTKCMiN-q2iamJg",
+     "include_logs": true,
+     "log_snippet_lines": 3
+    }
+   }
+  },
+  {
+   "tool": "harness_diagnose",
+   "input": {
+    "org_id": "default",
+    "project_id": "default_project",
+    "options": {
+     "execution_id": "EsvvW3LuRXi2yEJM_xoMdA",
+     "include_logs": true,
+     "log_snippet_lines": 3
+    }
+   }
+  },
+  {
+   "tool": "harness_diagnose",
+   "input": {
+    "org_id": "default",
+    "project_id": "default_project",
+    "options": {
+     "execution_id": "SV1HtT0jSM6W3DoL2upAng",
+     "include_logs": true,
+     "log_snippet_lines": 3
+    }
+   }
+  },
+  {
+   "tool": "harness_diagnose",
+   "input": {
+    "org_id": "default",
+    "project_id": "default_project",
+    "options": {
+     "execution_id": "xqADO8hLRieMUGqubCWKgQ",
+     "include_logs": true,
+     "log_snippet_lines": 3
+    }
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "trigger",
+    "org_id": "default",
+    "project_id": "default_project",
+    "filters": {
+     "pipeline_id": "autopost_threshold_ramp"
+    }
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "trigger",
+    "org_id": "default",
+    "project_id": "default_project",
+    "filters": {
+     "pipeline_id": "browser_repro_agent"
+    }
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "trigger",
+    "org_id": "default",
+    "project_id": "default_project",
+    "filters": {
+     "pipeline_id": "campaign_watchtower"
+    }
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "trigger",
+    "org_id": "default",
+    "project_id": "default_project",
+    "filters": {
+     "pipeline_id": "exam_paperwork_sprint"
+    }
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "trigger",
+    "org_id": "default",
+    "project_id": "default_project",
+    "filters": {
+     "pipeline_id": "fda_predicate_finder"
+    }
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "trigger",
+    "org_id": "default",
+    "project_id": "default_project",
+    "filters": {
+     "pipeline_id": "first_plays_desk"
+    }
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "trigger",
+    "org_id": "default",
+    "project_id": "default_project",
+    "filters": {
+     "pipeline_id": "incidental_followup_agent"
+    }
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "trigger",
+    "org_id": "default",
+    "project_id": "default_project",
+    "filters": {
+     "pipeline_id": "kickoff_tracking_audit"
+    }
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "trigger",
+    "org_id": "default",
+    "project_id": "default_project",
+    "filters": {
+     "pipeline_id": "marketing_review_memory"
+    }
+   }
+  },
+  {
+   "tool": "harness_list",
+   "input": {
+    "resource_type": "connector",
+    "resource_scope": "account"
+   }
+  },
+  {
+   "tool": "harness_schema",
+   "input": {
+    "resource_type": "pipeline",
+    "path": "BackgroundStepInfo"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "complaint-signal-detector",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: \"3.12\"\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -e \".[dev]\"\n          - step:\n              identifier: script1\n              name: script1\n              type: Run\n              spec:\n                shell: Bash\n                command: ruff check . && ruff format --check .\n          - step:\n              identifier: script2\n              name: script2\n              type: Run\n              spec:\n                shell: Bash\n                command: pytest -q\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n  - stage:\n      identifier: gate\n      name: gate\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action1\n              name: action1\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: \"3.12\"\n          - step:\n              identifier: script3\n              name: script3\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -e .\n          - step:\n              identifier: detectorandbacktestonthecommittedsnapshot\n              name: Detector and backtest on the committed snapshot\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if [ ! -f data/series.json ]; then echo \"data/series.json is missing, skipping\"; exit 0; fi\n                  csd detect && csd backtest\n          - step:\n              identifier: rulesalonereportedforcomparisonexpectedtomissfreetext\n              name: Rules alone reported for comparison expected to miss free text\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if [ ! -f eval/cases.json ]; then echo \"eval/cases.json is missing, skipping\"; exit 0; fi\n                  golive run eval/golive.yml --agent agent:rules_agent --out reports/rules || true\n          - step:\n              identifier: recordedclauderunwithguardrailsmustpassthegate\n              name: Recorded Claude run with guardrails must pass the gate\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if [ ! -f data/llm_eval_tags.json ]; then echo \"data/llm_eval_tags.json is missing, skipping\"; exit 0; fi\n                  golive run eval/golive.yml --agent agent:hybrid_recorded --out reports/hybrid\n          - step:\n              identifier: gatesummary\n              name: Gate summary\n              type: Run\n              when:\n                stageStatus: All\n              spec:\n                shell: Bash\n                command: |\n                  for r in rules hybrid; do\n                    if [ -f reports/$r/report.md ]; then cat reports/$r/report.md; fi\n                  done\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "clinic-voice-agent",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-node@v3\n                with:\n                  node-version: \"22\"\n          - step:\n              identifier: schedulerandworkertests\n              name: Scheduler and Worker tests\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  cd worker\n                  node --test test/*.test.js\n          - step:\n              identifier: action1\n              name: action1\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: \"3.12\"\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -e \".[dev]\"\n          - step:\n              identifier: script1\n              name: script1\n              type: Run\n              spec:\n                shell: Bash\n                command: ruff check . && ruff format --check .\n          - step:\n              identifier: script2\n              name: script2\n              type: Run\n              spec:\n                shell: Bash\n                command: pytest -q\n          - step:\n              identifier: scoretherecordedtestcalls\n              name: Score the recorded test calls\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  for d in calls/runs/*/; do [ -d \"$d\" ] && python scripts/score_calls.py --label \"$(basename \"$d\")\"; done; true\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "closed-loop-clinic",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: postgres\n              name: postgres\n              type: Background\n              spec:\n                image: postgres:16\n                envVariables:\n                  POSTGRES_PASSWORD: postgres\n                portBindings:\n                  \"5432\": \"5432\"\n          - step:\n              identifier: waitforpostgres\n              name: Wait for postgres\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  for i in $(seq 1 30); do\n                    if docker run --rm --network host postgres:16 pg_isready -h localhost -p 5432 -U postgres; then exit 0; fi\n                    sleep 5\n                  done\n                  echo \"postgres did not become ready\"\n                  exit 1\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-node@v3\n                with:\n                  node-version: \"22\"\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: npm ci\n                envVariables:\n                  TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres\n          - step:\n              identifier: script1\n              name: script1\n              type: Run\n              spec:\n                shell: Bash\n                command: npm run typecheck\n                envVariables:\n                  TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres\n          - step:\n              identifier: script2\n              name: script2\n              type: Run\n              spec:\n                shell: Bash\n                command: npm test\n                envVariables:\n                  TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres\n          - step:\n              identifier: script3\n              name: script3\n              type: Run\n              spec:\n                shell: Bash\n                command: npx tsx scripts/run-briefs.ts check\n                envVariables:\n                  TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "margin-bridge-tieout",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      strategy:\n        matrix:\n          pythonversion:\n          - \"3.10\"\n          - \"3.12\"\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: <+matrix.pythonversion>\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -e \".[dev]\"\n          - step:\n              identifier: script1\n              name: script1\n              type: Run\n              spec:\n                shell: Bash\n                command: ruff check . && ruff format --check .\n          - step:\n              identifier: script2\n              name: script2\n              type: Run\n              spec:\n                shell: Bash\n                command: pytest -q\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n  - stage:\n      identifier: gate\n      name: gate\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action1\n              name: action1\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: \"3.12\"\n          - step:\n              identifier: script3\n              name: script3\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -e .\n          - step:\n              identifier: golivegatefailsthejobonnogo\n              name: Go-live gate fails the job on no-go\n              type: Run\n              spec:\n                shell: Bash\n                command: golive run eval/golive.yml --out golive-report\n          - step:\n              identifier: themonthendworkbookmuststaynogo\n              name: The month-end workbook must stay no-go\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if golive run eval/golive.yml --agent agent:workbook_agent --out workbook-report; then\n                    echo \"the workbook passed the gate, so the eval is too easy\"; exit 1\n                  fi\n          - step:\n              identifier: seedsweepthecasesonseedstheywerenotwrittenwith\n              name: Seed sweep the cases on seeds they were not written with\n              type: Run\n              spec:\n                shell: Bash\n                command: python scripts/seed_sweep.py\n          - step:\n              identifier: jobsummary\n              name: Job summary\n              type: Run\n              when:\n                stageStatus: All\n              spec:\n                shell: Bash\n                command: cat golive-report/report.md\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "device-experience-layer",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: kit\n      name: kit\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-node@v3\n                with:\n                  node-version: \"22\"\n          - step:\n              identifier: personakittestsandbundledriftcheck\n              name: Persona kit tests and bundle drift check\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  cd toolkit\n                  npm ci\n                  npm test\n                  npm run bundles:check\n                  npx tsc -p tsconfig.editor.json\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n  - stage:\n      identifier: python\n      name: python\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action1\n              name: action1\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: \"3.12\"\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -r requirements.txt\n          - step:\n              identifier: tests\n              name: Tests\n              type: Run\n              spec:\n                shell: Bash\n                command: python -m pytest -q tests\n          - step:\n              identifier: personagateontherecordedruns\n              name: Persona gate on the recorded runs\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if [ ! -f runs/persona/layer/run3.jsonl ]; then echo \"runs/persona/layer/run3.jsonl is missing, skipping\"; exit 0; fi\n                  golive run golive_persona.yml --agent agents:layer_replay --out reports/persona/layer\n          - step:\n              identifier: memorygateontherecordedruns\n              name: Memory gate on the recorded runs\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if [ ! -f runs/memory/encoder/run3.jsonl ]; then echo \"runs/memory/encoder/run3.jsonl is missing, skipping\"; exit 0; fi\n                  golive run golive_memory.yml --agent agents:memory_replay --out reports/memory/encoder\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "alert-lookback-agent",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: \"3.12\"\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -r requirements.txt\n          - step:\n              identifier: tests\n              name: Tests\n              type: Run\n              spec:\n                shell: Bash\n                command: python -m pytest -q tests\n          - step:\n              identifier: baselinesexpectednogo\n              name: Baselines expected NO-GO\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  golive run golive.yml --agent agent:auto_close --out reports/auto_close || true\n                  golive run golive.yml --agent agent:rules_agent --out reports/rules || true\n          - step:\n              identifier: gateontherecordedclauderuns\n              name: Gate on the recorded Claude runs\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if [ ! -f runs/claude/eval_run3.jsonl ]; then echo \"runs/claude/eval_run3.jsonl is missing, skipping\"; exit 0; fi\n                  golive run golive.yml --agent agent:claude_replay --out reports/claude || true\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "notice-simulator",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      strategy:\n        matrix:\n          pythonversion:\n          - \"3.10\"\n          - \"3.12\"\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: <+matrix.pythonversion>\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -e \".[dev]\"\n          - step:\n              identifier: script1\n              name: script1\n              type: Run\n              spec:\n                shell: Bash\n                command: ruff check . && ruff format --check .\n          - step:\n              identifier: script2\n              name: script2\n              type: Run\n              spec:\n                shell: Bash\n                command: pytest -q\n          - step:\n              identifier: replaytherecordedpanelandcheckthecommittedresultsanddemopage\n              name: Replay the recorded panel and check the committed results and demo page\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if [ ! -s recordings/panel.jsonl ]; then\n                    echo \"No recorded live run yet: run the 'Record a live run' workflow.\"\n                    exit 0\n                  fi\n                  noticesim run notices/*.md --out /tmp/run.json | tee -a /tmp/summary.md\n                  diff <(python -m json.tool /tmp/run.json) <(python -m json.tool results/run.json)\n                  python scripts/build_demo.py\n                  git diff --exit-code docs/index.html\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "auth-letter-desk",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: \"3.12\"\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -r requirements.txt\n          - step:\n              identifier: script1\n              name: script1\n              type: Run\n              spec:\n                shell: Bash\n                command: ruff check .\n          - step:\n              identifier: script2\n              name: script2\n              type: Run\n              spec:\n                shell: Bash\n                command: python -m pytest -q tests\n          - step:\n              identifier: rebuildtheresultsandthepagefromtherecordedanswers\n              name: rebuild the results and the page from the recorded answers\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  python scripts/assemble.py\n                  python scripts/build_page.py\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "coding-agent-guard",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: \"3.12\"\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install pytest ruff\n          - step:\n              identifier: script1\n              name: script1\n              type: Run\n              spec:\n                shell: Bash\n                command: ruff check .\n          - step:\n              identifier: script2\n              name: script2\n              type: Run\n              spec:\n                shell: Bash\n                command: pytest -q\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "vendor-onboarding-kit",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-node@v3\n                with:\n                  node-version: \"22\"\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: npm test\n          - step:\n              identifier: rebuildthesampleandcheckitmatchesthecommittedfiles\n              name: Rebuild the sample and check it matches the committed files\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  node scripts/make_sample.mjs\n                  git diff --exit-code samples/\n          - step:\n              identifier: scorethekitonthesample\n              name: Score the kit on the sample\n              type: Run\n              spec:\n                shell: Bash\n                command: node scripts/score.mjs\n          - step:\n              identifier: runthecliendtoend\n              name: Run the CLI end to end\n              type: Run\n              spec:\n                shell: Bash\n                command: node cli.js --inventory samples/vendor_inventory.csv --ap samples/ap_vendor_master.csv --as-of 2026-12-15 --out out\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "complaint-signal-detector",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: \"3.12\"\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -e \".[dev]\"\n          - step:\n              identifier: script1\n              name: script1\n              type: Run\n              spec:\n                shell: Bash\n                command: ruff check . && ruff format --check .\n          - step:\n              identifier: script2\n              name: script2\n              type: Run\n              spec:\n                shell: Bash\n                command: pytest -q\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n  - stage:\n      identifier: gate\n      name: gate\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action1\n              name: action1\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: \"3.12\"\n          - step:\n              identifier: script3\n              name: script3\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -e .\n          - step:\n              identifier: detectorandbacktestonthecommittedsnapshot\n              name: Detector and backtest on the committed snapshot\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if [ ! -f data/series.json ]; then echo \"data/series.json is missing, skipping\"; exit 0; fi\n                  csd detect && csd backtest\n          - step:\n              identifier: rulesalonereportedforcomparisonexpectedtomissfreetext\n              name: Rules alone reported for comparison expected to miss free text\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if [ ! -f eval/cases.json ]; then echo \"eval/cases.json is missing, skipping\"; exit 0; fi\n                  golive run eval/golive.yml --agent agent:rules_agent --out reports/rules || true\n          - step:\n              identifier: recordedclauderunwithguardrailsmustpassthegate\n              name: Recorded Claude run with guardrails must pass the gate\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if [ ! -f data/llm_eval_tags.json ]; then echo \"data/llm_eval_tags.json is missing, skipping\"; exit 0; fi\n                  golive run eval/golive.yml --agent agent:hybrid_recorded --out reports/hybrid\n          - step:\n              identifier: gatesummary\n              name: Gate summary\n              type: Run\n              when:\n                stageStatus: All\n              spec:\n                shell: Bash\n                envVariables:\n                  GITHUB_STEP_SUMMARY: /tmp/step_summary.md\n                command: |\n                  touch \"$GITHUB_STEP_SUMMARY\"\n                  for r in rules hybrid; do\n                    if [ -f reports/$r/report.md ]; then cat reports/$r/report.md >> \"$GITHUB_STEP_SUMMARY\"; fi\n                  done\n                  cat \"$GITHUB_STEP_SUMMARY\"\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "margin-bridge-tieout",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      strategy:\n        matrix:\n          pythonversion:\n          - \"3.10\"\n          - \"3.12\"\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: <+matrix.pythonversion>\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -e \".[dev]\"\n          - step:\n              identifier: script1\n              name: script1\n              type: Run\n              spec:\n                shell: Bash\n                command: ruff check . && ruff format --check .\n          - step:\n              identifier: script2\n              name: script2\n              type: Run\n              spec:\n                shell: Bash\n                command: pytest -q\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n  - stage:\n      identifier: gate\n      name: gate\n      type: CI\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action1\n              name: action1\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: \"3.12\"\n          - step:\n              identifier: script3\n              name: script3\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -e .\n          - step:\n              identifier: golivegatefailsthejobonnogo\n              name: Go-live gate fails the job on no-go\n              type: Run\n              spec:\n                shell: Bash\n                command: golive run eval/golive.yml --out golive-report\n          - step:\n              identifier: themonthendworkbookmuststaynogo\n              name: The month-end workbook must stay no-go\n              type: Run\n              spec:\n                shell: Bash\n                command: |\n                  if golive run eval/golive.yml --agent agent:workbook_agent --out workbook-report; then\n                    echo \"the workbook passed the gate, so the eval is too easy\"; exit 1\n                  fi\n          - step:\n              identifier: seedsweepthecasesonseedstheywerenotwrittenwith\n              name: Seed sweep the cases on seeds they were not written with\n              type: Run\n              spec:\n                shell: Bash\n                command: python scripts/seed_sweep.py\n          - step:\n              identifier: jobsummary\n              name: Job summary\n              type: Run\n              when:\n                stageStatus: All\n              spec:\n                shell: Bash\n                envVariables:\n                  GITHUB_STEP_SUMMARY: /tmp/step_summary.md\n                command: |\n                  cat golive-report/report.md >> \"$GITHUB_STEP_SUMMARY\"\n                  cat \"$GITHUB_STEP_SUMMARY\"\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "save_repaired_pipeline",
+   "input": {
+    "project": "notice-simulator",
+    "pipeline_yaml": "pipeline:\n  identifier: default\n  name: default\n  orgIdentifier: default\n  projectIdentifier: default\n  properties:\n    ci:\n      codebase:\n        build: <+input>\n  stages:\n  - stage:\n      identifier: test\n      name: test\n      type: CI\n      strategy:\n        matrix:\n          pythonversion:\n          - \"3.10\"\n          - \"3.12\"\n      spec:\n        cloneCodebase: true\n        execution:\n          steps:\n          - step:\n              identifier: action\n              name: action\n              type: Action\n              spec:\n                uses: actions/setup-python@v4\n                with:\n                  python-version: <+matrix.pythonversion>\n          - step:\n              identifier: script\n              name: script\n              type: Run\n              spec:\n                shell: Bash\n                command: pip install -e \".[dev]\"\n          - step:\n              identifier: script1\n              name: script1\n              type: Run\n              spec:\n                shell: Bash\n                command: ruff check . && ruff format --check .\n          - step:\n              identifier: script2\n              name: script2\n              type: Run\n              spec:\n                shell: Bash\n                command: pytest -q\n          - step:\n              identifier: replaytherecordedpanelandcheckthecommittedresultsanddemopage\n              name: Replay the recorded panel and check the committed results and demo page\n              type: Run\n              spec:\n                shell: Bash\n                envVariables:\n                  GITHUB_STEP_SUMMARY: /tmp/step_summary.md\n                command: |\n                  if [ ! -s recordings/panel.jsonl ]; then\n                    echo \"No recorded live run yet: run the 'Record a live run' workflow.\" | tee -a \"$GITHUB_STEP_SUMMARY\"\n                    exit 0\n                  fi\n                  noticesim run notices/*.md --out /tmp/run.json | tee -a \"$GITHUB_STEP_SUMMARY\"\n                  diff <(python -m json.tool /tmp/run.json) <(python -m json.tool results/run.json)\n                  python scripts/build_demo.py\n                  git diff --exit-code docs/index.html\n        platform:\n          arch: Amd64\n          os: Linux\n        runtime:\n          spec: {}\n          type: Cloud\n"
+   }
+  },
+  {
+   "tool": "propose_wave",
+   "input": {
+    "projects": [
+     "complaint-signal-detector",
+     "clinic-voice-agent",
+     "closed-loop-clinic",
+     "margin-bridge-tieout",
+     "device-experience-layer",
+     "alert-lookback-agent",
+     "notice-simulator",
+     "auth-letter-desk",
+     "coding-agent-guard",
+     "vendor-onboarding-kit"
+    ],
+    "reason": "Seven of these were damaged by the converter, and they cover lost file conditions, folders, version matrices, always-run summaries and a Postgres service. Three are clean and only needed older setup actions. No test or check step is left out, but closed-loop-clinic drops the npm download cache, summaries print to the step log, and in complaint-signal-detector, margin-bridge-tieout and device-experience-layer the second job now waits for the first to pass. All ten pipelines passed the checker but none has run on Harness yet, and closed-loop-clinic is the most likely to fail because its database setup is new."
+   }
+  },
+  {
+   "tool": "write_update",
+   "input": {
+    "headline": "10 of 105 projects are live on Harness, but none is used yet. The next 10 are ready for your approval.",
+    "on_harness": 10,
+    "live": 10,
+    "used": 0,
+    "what_changed": [
+     "10 projects are on Harness. The last run of each one passed.",
+     "All 10 are live and unused. Every run so far was started by this rollout. None of the 10 pipelines has a trigger, so a push does not start a run.",
+     "All 10 failed on their first run and passed on their second. The fix was to use an older version of the Python setup action.",
+     "The next wave has 10 projects. The converter damaged 7 of them, and those pipelines are now repaired. The other 3 only needed older setup actions.",
+     "The 10 new pipelines passed a comparison with your GitHub workflows. They have not run on Harness yet.",
+     "90 projects are waiting, including these 10. Another 5 use secrets and are held out."
+    ],
+    "risks": [
+     {
+      "risk": "The live projects do not protect your code yet. A bad push will not start a Harness run.",
+      "cause": "No pipeline has a trigger. The passing runs were all started by the rollout.",
+      "runs": [
+       "a7deJLu4QhWUSD8aSEgxYQ",
+       "2ridIEZnRGGSWLOVffkPvw",
+       "dHmx1swRRcS1CHew3b06Wg",
+       "wJq9iAgqTMKi_6-ryOsPrg",
+       "Gz059qFxQmioGtFcUklj8A",
+       "wMNCGnXpTC2oQ8ZscEdAFw",
+       "zby9SShdTQ6Y9opd1fGr5A",
+       "nMEmfkOFSJenSQcuIe5V7A",
+       "fIcPYPGxQh6IgkhkbObNJg",
+       "Qev-1XZGTGSQEsZuhUPk_A"
+      ]
+     },
+     {
+      "risk": "Projects that use newer GitHub actions will fail on Harness until they are changed.",
+      "cause": "The first run of all 10 projects stopped at setup-python@v5. That action needs node20. The Harness step on this account accepts node16 and older. Some later projects use actions that may have no older version that works.",
+      "runs": [
+       "5_KJ6mrGQz2qZkurD3wZTg",
+       "vPZihNM-RAOXTp75f8Q9aQ",
+       "mEg5NVpKS_O9lOwfZajcZA",
+       "4qjTPDR4QUyh4fpzxd3F2Q",
+       "8rR1ml3sS1iMp2zCqDHkbA",
+       "vNTeVLzsTKCMiN-q2iamJg",
+       "EsvvW3LuRXi2yEJM_xoMdA",
+       "GdKaXlM9RkGOXiP8HI09Rw",
+       "SV1HtT0jSM6W3DoL2upAng",
+       "xqADO8hLRieMUGqubCWKgQ"
+      ]
+     }
+    ],
+    "next_actions": [
+     {
+      "who": "You",
+      "action": "Approve or change the next wave of 10 projects.",
+      "by": "Before the wave runs"
+     },
+     {
+      "who": "You",
+      "action": "Pick one live project to get a push trigger first. That is how it becomes used.",
+      "by": "Before the wave after this one"
+     },
+     {
+      "who": "You",
+      "action": "Ask Harness Support to turn on CI_GHA_USE_NEKTOS_V2. This lets newer actions run.",
+      "by": "Before the wave after this one"
+     },
+     {
+      "who": "Rollout",
+      "action": "Run the approved wave and report each result. Watch closed-loop-clinic first, because its database setup is new.",
+      "by": "After you approve"
+     }
+    ]
+   }
+  }
+ ],
+ "cost": 0.912
+}

@@ -1,0 +1,64 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      type: CI
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              type: Action
+              spec:
+                uses: actions/setup-python@v4
+                with:
+                  python-version: "3.12"
+          - step:
+              identifier: script
+              name: script
+              type: Run
+              spec:
+                shell: Bash
+                command: pip install -r requirements.txt
+          - step:
+              identifier: tests
+              name: Tests
+              type: Run
+              spec:
+                shell: Bash
+                command: python -m pytest -q tests
+          - step:
+              identifier: baselinesexpectednogo
+              name: Baselines expected NO-GO
+              type: Run
+              spec:
+                shell: Bash
+                command: |
+                  golive run golive.yml --agent agent:auto_close --out reports/auto_close || true
+                  golive run golive.yml --agent agent:rules_agent --out reports/rules || true
+          - step:
+              identifier: gateontherecordedclauderuns
+              name: Gate on the recorded Claude runs
+              type: Run
+              spec:
+                shell: Bash
+                command: |
+                  if [ ! -f runs/claude/eval_run3.jsonl ]; then echo "runs/claude/eval_run3.jsonl is missing, skipping"; exit 0; fi
+                  golive run golive.yml --agent agent:claude_replay --out reports/claude || true
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud

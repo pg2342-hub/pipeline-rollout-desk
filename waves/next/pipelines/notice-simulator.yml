@@ -1,0 +1,75 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      type: CI
+      strategy:
+        matrix:
+          pythonversion:
+          - "3.10"
+          - "3.12"
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              type: Action
+              spec:
+                uses: actions/setup-python@v4
+                with:
+                  python-version: <+matrix.pythonversion>
+          - step:
+              identifier: script
+              name: script
+              type: Run
+              spec:
+                shell: Bash
+                command: pip install -e ".[dev]"
+          - step:
+              identifier: script1
+              name: script1
+              type: Run
+              spec:
+                shell: Bash
+                command: ruff check . && ruff format --check .
+          - step:
+              identifier: script2
+              name: script2
+              type: Run
+              spec:
+                shell: Bash
+                command: pytest -q
+          - step:
+              identifier: replaytherecordedpanelandcheckthecommittedresultsanddemopage
+              name: Replay the recorded panel and check the committed results and demo page
+              type: Run
+              spec:
+                shell: Bash
+                envVariables:
+                  GITHUB_STEP_SUMMARY: /tmp/step_summary.md
+                command: |
+                  if [ ! -s recordings/panel.jsonl ]; then
+                    echo "No recorded live run yet: run the 'Record a live run' workflow." | tee -a "$GITHUB_STEP_SUMMARY"
+                    exit 0
+                  fi
+                  noticesim run notices/*.md --out /tmp/run.json | tee -a "$GITHUB_STEP_SUMMARY"
+                  diff <(python -m json.tool /tmp/run.json) <(python -m json.tool results/run.json)
+                  python scripts/build_demo.py
+                  git diff --exit-code docs/index.html
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud

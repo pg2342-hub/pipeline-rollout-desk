@@ -1,0 +1,62 @@
+pipeline:
+  identifier: default
+  name: default
+  orgIdentifier: default
+  projectIdentifier: default
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+  stages:
+  - stage:
+      identifier: test
+      name: test
+      type: CI
+      spec:
+        cloneCodebase: true
+        execution:
+          steps:
+          - step:
+              identifier: action
+              name: action
+              type: Action
+              spec:
+                uses: actions/setup-node@v3
+                with:
+                  node-version: "22"
+          - step:
+              identifier: script
+              name: script
+              type: Run
+              spec:
+                shell: Bash
+                command: npm test
+          - step:
+              identifier: rebuildthesampleandcheckitmatchesthecommittedfiles
+              name: Rebuild the sample and check it matches the committed files
+              type: Run
+              spec:
+                shell: Bash
+                command: |
+                  node scripts/make_sample.mjs
+                  git diff --exit-code samples/
+          - step:
+              identifier: scorethekitonthesample
+              name: Score the kit on the sample
+              type: Run
+              spec:
+                shell: Bash
+                command: node scripts/score.mjs
+          - step:
+              identifier: runthecliendtoend
+              name: Run the CLI end to end
+              type: Run
+              spec:
+                shell: Bash
+                command: node cli.js --inventory samples/vendor_inventory.csv --ap samples/ap_vendor_master.csv --as-of 2026-12-15 --out out
+        platform:
+          arch: Amd64
+          os: Linux
+        runtime:
+          spec: {}
+          type: Cloud
