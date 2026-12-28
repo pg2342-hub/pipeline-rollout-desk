@@ -22,13 +22,21 @@ class Harness:
             "projectIdentifier": project["identifier"],
         }
 
-    def call(self, method, path, body=None, params=None, missing_ok=False):
+    def call(
+        self,
+        method,
+        path,
+        body=None,
+        params=None,
+        missing_ok=False,
+        content_type="application/yaml",
+    ):
         reply = requests.request(
             method,
             BASE + path,
             params=self.scope | (params or {}),
             data=body,
-            headers={"x-api-key": self.key, "Content-Type": "application/yaml"},
+            headers={"x-api-key": self.key, "Content-Type": content_type},
             timeout=60,
         )
         if missing_ok and reply.status_code in (400, 404):
