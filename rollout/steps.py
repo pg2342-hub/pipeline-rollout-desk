@@ -1,0 +1,64 @@
+"""Show the steps and failing logs of a Harness run: python -m rollout.steps <run id> ..."""
+
+import json
+import sys
+
+import requests
+
+from rollout.harness import BASE, Harness
+
+
+def steps(harness, run_id):
+    data = harness.call(
+        "GET",
+        f"/pipeline/api/pipelines/execution/v2/{run_id}",
+        params={"renderFullBottomGraph": "true"},
+    )
+    nodes = (data.get("executionGraph") or {}).get("nodeMap", {}).values()
+    found = []
+    for node in sorted(nodes, key=lambda n: n.get("startTs") or 0):
+        keys = [
+            k
+            for r in node.get("executableResponses") or []
+            for body in r.values()
+            if isinstance(body, dict)
+            for k in body.get("logKeys") or []
+        ]
+        found.append(
+            {
+                "name": node["name"],
+                "type": node["stepType"],
+                "status": node["status"],
+                "error": (node.get("failureInfo") or {}).get("message"),
+                "log_keys": keys or [node.get("logBaseKey")],
+            }
+        )
+    return found
+
+
+def log(harness, key):
+    reply = requests.get(
+        BASE + "/gateway/log-service/blob",
+        params={"accountID": harness.account, "key": key},
+        headers={"x-api-key": harness.key},
+        timeout=60,
+    )
+    if not reply.ok:
+        return f"log not available: {reply.status_code}"
+    lines = [json.loads(x) for x in reply.text.splitlines() if x.startswith("{")]
+    return "".join(x.get("out", "").rstrip("\n") + "\n" for x in lines)
+
+
+def main(run_ids):
+    harness = Harness()
+    for run_id in run_ids:
+        for step in steps(harness, run_id):
+            print(step["status"], step["type"], step["name"], step["error"] or "")
+            if step["status"] == "Failed" and step["type"] in ("Run", "Action"):
+                for key in step["log_keys"]:
+                    text = log(harness, key) if key else "no log key"
+                    print(text.replace(harness.account, "<account>")[-2500:])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
