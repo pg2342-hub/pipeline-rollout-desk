@@ -1,71 +1,15 @@
-"""Read what is on the Harness account right now: python -m rollout.account
-
-Live means the last run on Harness passed. Used means at least one passing run
-was started by a push or a schedule. Runs started by hand or by this rollout both
-arrive as MANUAL and do not count.
-"""
-
 import json
-import pathlib
-
-from rollout.harness import Harness
-
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-NOT_USE = "MANUAL"
-
-
-def executions(harness):
-    page, found = 0, []
-    while True:
-        data = harness.call(
-            "POST",
-            "/pipeline/api/pipelines/execution/summary",
-            body=json.dumps({"filterType": "PipelineExecution"}),
-            params={"page": page, "size": 50},
-            content_type="application/json",
-        )
-        for run in data["content"]:
-            found.append(
-                {
-                    "project": run["name"],
-                    "run": run["planExecutionId"],
-                    "status": run["status"],
-                    "trigger": run["executionTriggerInfo"]["triggerType"],
-                    "started": run["startTs"],
-                    "seconds": round((run["endTs"] - run["startTs"]) / 1000)
-                    if run.get("endTs")
-                    else None,
-                }
-            )
-        page += 1
-        if page >= data["totalPages"]:
-            return found
-
-
-def summarise(runs):
-    projects = {}
-    for run in sorted(runs, key=lambda r: r["started"]):
-        row = projects.setdefault(
-            run["project"], {"runs": 0, "failed": 0, "used": False}
-        )
-        row["runs"] += 1
-        row["failed"] += run["status"] == "Failed"
-        row["live"] = run["status"] == "Success"
-        row["last_run"] = run["run"]
-        row["used"] |= run["status"] == "Success" and run["trigger"] != NOT_USE
-    return dict(sorted(projects.items()))
-
-
-def main():
-    runs = executions(Harness())
-    projects = summarise(runs)
-    data = {"projects": projects, "runs": runs}
-    (ROOT / "data/account.json").write_text(json.dumps(data, indent=1) + "\n")
-    live = sum(p["live"] for p in projects.values())
-    used = sum(p["used"] for p in projects.values())
-    print(f"{len(projects)} on Harness, {live} live, {used} used, {len(runs)} runs")
-    print(json.dumps(runs, separators=(",", ":")))
-
-
-if __name__ == "__main__":
-    main()
+from rollout.harness import Harness, HarnessError
+h=Harness()
+def show(name,m,p,**k):
+    try: d=h.call(m,p,**k)
+    except HarnessError as e: d=str(e)[:300]
+    print("##",name,json.dumps(d,default=str).replace(h.account,"<account>")[:2500])
+lic=h.call("GET",f"/ng/api/licenses/account",params={})
+for mod,l in (lic or {}).get("allModuleLicenses",{}).items():
+    for x in l: print("LIC",mod,x.get("edition"),x.get("licenseType"),x.get("status"),{k:v for k,v in x.items() if k.startswith(("number","workloads","service","cache","hosted"))})
+show("project","GET","/ng/api/projects")
+show("delegates","GET","/ng/api/delegate-setup/listDelegates")
+show("connectors","GET","/ng/api/connectors",params={"pageSize":20})
+show("services","GET","/ng/api/servicesV2")
+show("envs","GET","/ng/api/environmentsV2")
