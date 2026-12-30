@@ -17,6 +17,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m rollout.agent
         env:
+          PYTHONUNBUFFERED: "1" # show each tool call in the log as it happens
           HARNESS_API_KEY: ${{ secrets.HARNESS_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Push the proposal to its own branch
